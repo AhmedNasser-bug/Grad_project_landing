@@ -1,20 +1,20 @@
 ---
-// NephroGuard Interactive Scrollytelling Pitch Page (/pitch)
-// Synced 1:1 with Creativa Alexandria v8 Pitch Deck (13 Main Chapters + Closing + Hidden H1-H3)
-// Features: 1.5x 30s Guided Tutorial & Open-Source AI Film, Clinical Impact Slide, April 2024 MoH Sizing, Phased Costs & ROI
-const GSLIDES_V8_URL = "https://docs.google.com/presentation/d/1PK0-T5uc-N1fzKIBERybeWZsJq4h9tZRGKuSlO2pHR0/edit";
+// NephroGuard Interactive Editorial Scrollytelling Pitch (/pitch)
+// Synced 1:1 with Creativa Alexandria v9 Pitch Deck (13 Main Chapters + Closing + Appendix H1-H2)
+const GSLIDES_V9_URL = "https://docs.google.com/presentation/d/1FPEV6UM7sZPFS6QDdu5H0QFo3AGWp5L1dVCe4TGxTvc/edit";
+const PDF_V9_URL = "/pitch/NephroGuard_Pitch_Deck_v9_Creativa.pdf";
 ---
 <!doctype html>
 <html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>NephroGuard — Interactive 5-Minute Pitch Story (v8)</title>
+    <title>NephroGuard — Interactive 5-Minute Pitch Story (v9)</title>
     <meta
       name="description"
-      content="NephroGuard Creativa Alexandria v8 pitch story: 1.5x Guided Tutorial & Open-Source AI film, peer-reviewed IDH clinical impact, April 2024 Egypt MoH sizing, and phased costs & ROI."
+      content="NephroGuard Creativa Alexandria v9 pitch: safer 4-hour dialysis shifts without internet, peer-reviewed open-source safety, Egypt MoH bottom-up sizing, and phased Cost vs. Profit."
     />
-    <meta name="theme-color" content="#0B2545" />
+    <meta name="theme-color" content="#071A33" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,6 +24,7 @@ const GSLIDES_V8_URL = "https://docs.google.com/presentation/d/1PK0-T5uc-N1fzKIB
     />
     <style is:inline>
       :root {
+        --navy-deep: #071A33;
         --navy: #0B2545;
         --admiral: #134074;
         --teal: #0D6E64;
@@ -33,6 +34,7 @@ const GSLIDES_V8_URL = "https://docs.google.com/presentation/d/1PK0-T5uc-N1fzKIB
         --red: #DC2626;
         --red-soft: #FEF2F2;
         --amber: #B45309;
+        --amber-soft: #FEF3C7;
         --canvas: #F8FAFC;
         --white: #FFFFFF;
         --ice: #EEF4F8;
@@ -46,582 +48,1128 @@ const GSLIDES_V8_URL = "https://docs.google.com/presentation/d/1PK0-T5uc-N1fzKIB
 
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
       html { scroll-behavior: smooth; }
-      body { font-family: var(--font-body); background: var(--canvas); color: var(--navy); line-height: 1.5; overflow-x: hidden; }
+      body { font-family: var(--font-body); background: var(--canvas); color: var(--navy); line-height: 1.55; overflow-x: hidden; }
 
-      .pitch-hud { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(11, 37, 69, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(134, 238, 224, 0.16); color: var(--white); }
-      .hud-progress { height: 3px; width: 0%; background: linear-gradient(90deg, var(--teal-bright), var(--teal-mint)); transition: width 0.12s linear; }
-      .hud-inner { max-width: 1200px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      /* Sticky Glass HUD (Zero Layout Thrashing: GPU scaleX progress bar) */
+      .pitch-hud { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(7, 26, 51, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(134, 238, 224, 0.16); color: var(--white); }
+      .hud-progress { height: 3px; width: 100%; transform-origin: left center; transform: scaleX(0); background: linear-gradient(90deg, var(--teal-bright), var(--teal-mint)); will-change: transform; }
+      .hud-inner { max-width: 1200px; margin: 0 auto; padding: 11px 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
       .hud-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); font-family: var(--font-head); font-weight: 800; font-size: 16px; }
-      .hud-brand img { width: 32px; height: 32px; }
-      .hud-chapter { font-family: var(--font-mono); font-size: 12px; color: var(--teal-mint); background: rgba(19, 64, 116, 0.75); border: 1px solid rgba(0, 168, 150, 0.45); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
-      .hud-actions { display: flex; align-items: center; gap: 10px; }
-      .hud-link { color: #CBD5E1; text-decoration: none; font-family: var(--font-head); font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 8px; transition: background 0.18s ease, color 0.18s ease; }
+      .hud-brand img { width: 30px; height: 30px; }
+      .hud-chapter { font-family: var(--font-mono); font-size: 12px; color: var(--teal-mint); background: rgba(19, 64, 116, 0.78); border: 1px solid rgba(0, 168, 150, 0.45); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+      .hud-actions { display: flex; align-items: center; gap: 8px; }
+      .hud-link { color: #CBD5E1; text-decoration: none; font-family: var(--font-head); font-size: 12.5px; font-weight: 600; padding: 7px 11px; border-radius: 8px; transition: background 0.18s ease, color 0.18s ease; }
       .hud-link:hover { background: rgba(255, 255, 255, 0.1); color: var(--white); }
       .hud-cta { background: var(--teal); color: var(--white); text-decoration: none; font-family: var(--font-head); font-size: 12.5px; font-weight: 700; padding: 8px 14px; border-radius: 8px; border: 1px solid rgba(134, 238, 224, 0.45); transition: background 0.18s ease, transform 0.18s ease; white-space: nowrap; }
       .hud-cta:hover { background: #09524B; transform: translateY(-1px); }
 
-      .chapter-rail { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 90; display: flex; flex-direction: column; gap: 8px; }
-      .rail-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(100, 116, 139, 0.42); border: 1.5px solid rgba(255, 255, 255, 0.75); cursor: pointer; transition: transform 0.2s ease, background 0.2s ease; display: block; }
+      /* Side Rail */
+      .chapter-rail { position: fixed; right: 16px; top: 50%; transform: translateY(-50%); z-index: 90; display: flex; flex-direction: column; gap: 8px; }
+      .rail-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(100, 116, 139, 0.42); border: 1.5px solid rgba(255, 255, 255, 0.8); cursor: pointer; transition: transform 0.2s ease, background 0.2s ease; display: block; }
       .rail-dot.active { background: var(--teal-bright); transform: scale(1.45); }
 
-      .chapter { min-height: 90vh; padding: 96px 24px 68px; scroll-margin-top: 62px; display: flex; align-items: center; position: relative; border-bottom: 1px solid var(--border); }
-      .chapter.dark { background: radial-gradient(circle at 82% 35%, rgba(0, 168, 150, 0.18), transparent 46%), var(--navy); color: var(--white); border-bottom-color: rgba(134, 238, 224, 0.18); }
-      .wrap { width: 100%; max-width: 1120px; margin: 0 auto; }
-
+      /* Core Layout */
+      .chapter { padding: 92px 24px 72px; scroll-margin-top: 60px; position: relative; border-bottom: 1px solid var(--border); }
+      .chapter.cv-auto { content-visibility: auto; contain-intrinsic-size: auto 740px; }
+      .chapter.dark { background: var(--navy-deep); color: var(--white); border-bottom-color: rgba(134, 238, 224, 0.18); }
+      .wrap { width: 100%; max-width: 1120px; margin: 0 auto; position: relative; z-index: 2; }
       .kicker { font-family: var(--font-head); font-size: 12px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
       .dark .kicker { color: var(--teal-mint); }
 
-      h1.hero-display { font-family: var(--font-head); font-size: clamp(2.6rem, 5.4vw, 4.3rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.025em; }
-      h2.claim-title { font-family: var(--font-head); font-size: clamp(1.7rem, 3.1vw, 2.45rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; padding-bottom: 22px; margin-bottom: 34px; color: var(--navy); border-bottom: 1.5px solid var(--border); }
-      .dark h2.claim-title { color: var(--white); border-bottom-color: rgba(255,255,255,0.16); }
+      h1.hero-display { font-family: var(--font-head); font-size: clamp(2.35rem, 5vw, 4.15rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.025em; }
+      h2.claim-title { font-family: var(--font-head); font-size: clamp(1.65rem, 3vw, 2.38rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; padding-bottom: 18px; margin-bottom: 30px; color: var(--navy); border-bottom: 1.5px solid var(--border); }
+      .dark h2.claim-title { color: var(--white); border-bottom-color: rgba(255, 255, 255, 0.16); }
 
-      .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
-      .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: center; }
-      .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; }
-
-      .col-open { border-top: 6px solid var(--teal); padding-top: 24px; }
-      .col-open.red { border-top-color: var(--red); }
-      .col-open.navy { border-top-color: var(--navy); }
-      .col-divider { border-left: 1.5px solid var(--border); padding-left: 28px; }
-      .dark-block { background: var(--navy); color: var(--white); border-radius: 14px; padding: 30px; }
+      .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; align-items: center; }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+      .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 
       .pill { display: inline-block; font-family: var(--font-head); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
       .pill-red { background: var(--red-soft); color: var(--red); }
       .pill-teal { background: var(--teal-soft); color: var(--teal); }
       .pill-navy { background: var(--admiral); color: var(--teal-mint); }
       .pill-ice { background: var(--ice); color: var(--navy); }
+      .pill-amber { background: var(--amber-soft); color: var(--amber); }
 
-      .big-stat { font-family: var(--font-head); font-size: clamp(2.8rem, 4.6vw, 4.1rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; margin-bottom: 14px; }
+      /* Hero Layered Editorial Composition (Immediate Paint - Zero opacity:0 trap) */
+      .hero-section { min-height: 92vh; padding: 98px 24px 56px; display: flex; align-items: center; background: linear-gradient(180deg, #071A33 0%, #0B2545 100%); color: var(--white); position: relative; overflow: hidden; }
+      .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center; }
+      .hero-plate { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid rgba(134, 238, 224, 0.24); box-shadow: 0 28px 64px rgba(3, 12, 26, 0.55); background: #061426; }
+      .hero-plate img { width: 100%; height: auto; display: block; aspect-ratio: 1376 / 768; object-fit: cover; }
+      .hero-plate::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 26, 51, 0.28) 0%, transparent 45%, rgba(7, 26, 51, 0.55) 100%); pointer-events: none; }
+      .partner-bar { margin-top: 34px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.14); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+      .partner-bar img { height: 34px; width: auto; max-width: 100%; object-fit: contain; }
 
-      .cover-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 40px; align-items: center; }
-      .cover-emblem { width: min(310px, 72vw); margin: 0 auto; display: block; filter: drop-shadow(0 24px 48px rgba(0, 168, 150, 0.35)); animation: floatSlow 5.5s ease-in-out infinite; }
-      @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
-      .partner-bar { margin-top: 44px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.14); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
-      .partner-bar img { height: 38px; width: auto; max-width: 100%; object-fit: contain; }
+      /* Problem Band over Editorial Macro Photo + Interactive 4-Hour Shift Clock */
+      .problem-bg { position: relative; overflow: hidden; background: #071A33; color: var(--white); }
+      .problem-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.22; pointer-events: none; }
+      .problem-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7, 26, 51, 0.96) 0%, rgba(7, 26, 51, 0.86) 55%, rgba(7, 26, 51, 0.78) 100%); pointer-events: none; }
+      .blade-card { background: rgba(11, 37, 69, 0.86); border: 1px solid rgba(255, 255, 255, 0.14); border-top: 5px solid var(--red); border-radius: 14px; padding: 26px; backdrop-filter: blur(8px); }
+      .blade-card.cash { border-top-color: var(--teal-mint); }
 
-      .impact-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 40px; align-items: center; }
-      .seg-row { display: flex; align-items: center; gap: 20px; padding: 20px 0; border-bottom: 1.5px solid var(--border); }
-      .seg-row:last-child { border-bottom: none; }
-      .seg-num { width: 52px; height: 52px; border-radius: 14px; background: var(--teal-soft); color: var(--teal); font-family: var(--font-head); font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+      /* Shift Clock Interactive Toggle */
+      .shift-panel { margin-top: 32px; background: rgba(11, 37, 69, 0.92); border: 1px solid rgba(134, 238, 224, 0.24); border-radius: 14px; padding: 22px 24px; }
+      .seg-btn { font-family: var(--font-head); font-size: 12.5px; font-weight: 700; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(134, 238, 224, 0.35); background: transparent; color: #CBD5E1; cursor: pointer; transition: all 0.2s ease; }
+      .seg-btn[aria-pressed="true"], .seg-btn.active { background: var(--teal); color: var(--white); border-color: var(--teal-mint); }
+      .light-tabs .seg-btn { color: var(--navy); border-color: var(--border); background: var(--white); }
+      .light-tabs .seg-btn[aria-pressed="true"], .light-tabs .seg-btn.active { background: var(--navy); color: var(--teal-mint); border-color: var(--navy); }
+      .clock-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+      .clock-step { padding: 14px; border-radius: 10px; background: rgba(7, 26, 51, 0.85); border: 1px solid rgba(255, 255, 255, 0.1); }
+      .clock-step.alert-red { border-color: rgba(220, 38, 38, 0.7); background: rgba(127, 29, 29, 0.32); }
+      .clock-step.alert-teal { border-color: rgba(0, 168, 150, 0.7); background: rgba(13, 110, 100, 0.28); }
 
-      .table-wrap { overflow-x: auto; }
-      table.cmp-table { width: 100%; border-collapse: collapse; min-width: 660px; }
-      table.cmp-table thead tr { border-bottom: 2.5px solid var(--navy); }
-      table.cmp-table th { font-family: var(--font-head); font-size: 14.5px; font-weight: 700; color: var(--navy); padding: 14px 12px; text-align: center; }
-      table.cmp-table th:first-child { text-align: left; }
-      table.cmp-table th.ng { background: var(--teal-soft); color: var(--teal); border-radius: 10px 10px 0 0; }
-      table.cmp-table td { font-size: 15px; padding: 16px 12px; border-bottom: 1px solid var(--border); text-align: center; color: var(--muted); }
-      table.cmp-table tbody tr:last-child td { border-bottom: none; }
-      table.cmp-table td:first-child { text-align: left; font-family: var(--font-head); font-weight: 700; color: var(--navy); }
-      table.cmp-table td.ng { background: var(--teal-soft); color: var(--teal); font-weight: 700; font-family: var(--font-head); }
-      table.cmp-table td.fp { background: var(--teal-soft); color: var(--amber); font-weight: 700; font-family: var(--font-head); border-radius: 0 0 10px 10px; }
+      /* SVG Hemodynamic Waveform Transition Band */
+      .wave-divider { background: #071A33; padding: 10px 24px 24px; border-bottom: 1px solid var(--border); }
+      .wave-svg { width: 100%; max-width: 1120px; height: 54px; margin: 0 auto; display: block; }
 
-      .video-stage { max-width: 960px; margin: 0 auto; background: var(--navy); border-radius: 16px; padding: 14px; box-shadow: 0 24px 60px rgba(11, 37, 69, 0.22); }
+      /* Open-Source Proof Cards + Expandable + Drawer */
+      .os-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+      .os-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(11, 37, 69, 0.08); }
+      .os-card img { width: 100%; height: auto; aspect-ratio: 640 / 376; object-fit: contain; background: #F8FAFC; display: block; border-bottom: 1px solid var(--border); }
+      .os-body { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+      .drawer-toggle { margin-top: 10px; background: var(--ice); border: 1px solid var(--border); color: var(--navy); font-family: var(--font-head); font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer; text-align: left; display: flex; justify-content: space-between; align-items: center; }
+      .drawer-content { display: none; margin-top: 8px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+      .drawer-content.open { display: block; }
+
+      /* Video Stage */
+      .video-stage { max-width: 960px; margin: 0 auto; background: var(--navy); border-radius: 16px; padding: 12px; box-shadow: 0 22px 54px rgba(11, 37, 69, 0.2); }
       .video-stage video { width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; display: block; background: #061426; }
 
-      .mvp-strip { background: var(--teal-soft); border-radius: 12px; padding: 20px 28px; display: flex; align-items: center; gap: 28px; margin-bottom: 40px; }
-      .mvp-estimate { font-family: var(--font-head); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; color: var(--teal); white-space: nowrap; }
-      .mvp-divider { width: 2px; height: 44px; background: var(--teal); flex-shrink: 0; }
-      .phase-dot { width: 44px; height: 44px; border-radius: 50%; color: var(--white); font-family: var(--font-head); font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 10px 0 16px; }
-      .phase-item { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-size: 15px; font-weight: 700; color: var(--navy); }
-      .phase-bullet { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+      /* Interactive Dialysis Bay + Hotspots */
+      .bay-stage { position: relative; border-radius: 16px; overflow: hidden; border: 1.5px solid var(--border); background: var(--canvas); }
+      .bay-stage img { width: 100%; height: auto; aspect-ratio: 1200 / 670; object-fit: cover; display: block; }
+      .hotspot-btn { position: absolute; width: 38px; height: 38px; border-radius: 50%; background: var(--teal); color: var(--white); border: 3px solid var(--white); font-family: var(--font-head); font-size: 20px; font-weight: 800; line-height: 1; cursor: pointer; box-shadow: 0 6px 18px rgba(11, 37, 69, 0.35); transform: translate(-50%, -50%); transition: transform 0.18s ease, background 0.18s ease; }
+      .hotspot-btn:hover, .hotspot-btn.active { background: var(--navy); transform: translate(-50%, -50%) scale(1.16); }
+      .hotspot-card { background: var(--white); border: 1.5px solid var(--border); border-left: 6px solid var(--teal); border-radius: 14px; padding: 26px; }
 
-      .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1.5px solid var(--border); padding-bottom: 18px; margin-bottom: 28px; }
-      .kpi-cell { padding-right: 16px; }
-      .kpi-cell + .kpi-cell { border-left: 1.5px solid var(--border); padding-left: 20px; }
-      .fin-layout { display: grid; grid-template-columns: 1.25fr 1.05fr; gap: 34px; align-items: start; }
-      .stage-budget { border-left: 5px solid var(--subtle); padding-left: 14px; margin-bottom: 18px; }
-      .stage-budget:last-child { margin-bottom: 0; }
-      .stage-budget.teal { border-left-color: var(--teal); }
-      .stage-budget.navy { border-left-color: var(--navy); }
+      /* Competitive Table */
+      .table-wrap { overflow-x: auto; }
+      table.cmp-table { width: 100%; border-collapse: collapse; min-width: 640px; }
+      table.cmp-table thead tr { border-bottom: 2.5px solid var(--navy); }
+      table.cmp-table th { font-family: var(--font-head); font-size: 14px; font-weight: 700; color: var(--navy); padding: 12px 10px; text-align: center; }
+      table.cmp-table th:first-child { text-align: left; }
+      table.cmp-table th.ng { background: var(--teal-soft); color: var(--teal); border-radius: 10px 10px 0 0; }
+      table.cmp-table td { font-size: 14.5px; padding: 14px 10px; border-bottom: 1px solid var(--border); text-align: center; color: var(--muted); }
+      table.cmp-table td:first-child { text-align: left; font-family: var(--font-head); font-weight: 700; color: var(--navy); }
+      table.cmp-table td.ng { background: var(--teal-soft); color: var(--teal); font-weight: 700; font-family: var(--font-head); }
+      table.cmp-table td.proto { background: var(--teal-soft); color: var(--admiral); font-weight: 700; font-family: var(--font-head); }
+      table.cmp-table td.fp { background: var(--teal-soft); color: var(--amber); font-weight: 700; font-family: var(--font-head); }
+      table.cmp-table tr.is-fp-hidden { display: none; }
 
-      .team-member { text-align: center; }
-      .team-member img { width: 132px; height: 132px; object-fit: contain; margin: 0 auto 12px; display: block; }
+      /* Odometer Financials */
+      .odo-stage { background: var(--white); border: 1.5px solid var(--border); border-radius: 16px; padding: 28px; }
+      .odo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 22px 0; }
+      .odo-box { padding: 18px 20px; border-radius: 12px; background: var(--ice); }
+      .odo-box.profit { background: var(--teal-soft); }
+      .odo-val { font-family: var(--font-mono); font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.1; margin-top: 6px; }
+      .twin-bars { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+      .bar-row { display: flex; align-items: center; gap: 12px; }
+      .bar-lbl { width: 90px; font-family: var(--font-head); font-size: 12px; font-weight: 700; color: var(--muted); }
+      .bar-track { flex: 1; height: 18px; background: var(--ice); border-radius: 999px; overflow: hidden; }
+      .bar-fill { height: 100%; border-radius: 999px; transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 
-      .ask-row { display: flex; align-items: center; gap: 20px; padding: 18px 0; border-bottom: 1.5px solid var(--border); flex-wrap: wrap; }
-      .ask-row:last-of-type { border-bottom: none; }
+      /* Milestone Rail & Team */
+      .rail-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; position: relative; }
+      .rail-step { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+      .rail-num { width: 40px; height: 40px; border-radius: 50%; background: var(--teal); color: var(--white); font-family: var(--font-head); font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
 
-      .closing-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 36px; align-items: center; }
-      .qr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-      .qr-card { background: var(--white); color: var(--navy); border: 2px solid var(--teal-bright); border-radius: 16px; padding: 22px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-      .qr-card img { width: 175px; height: 175px; }
+      .team-portrait { width: 124px; height: 124px; border-radius: 50%; object-fit: cover; margin: 0 auto 12px; display: block; border: 3px solid var(--teal-soft); }
+      .qr-card { background: var(--white); color: var(--navy); border: 2px solid var(--teal-bright); border-radius: 14px; padding: 20px; text-align: center; }
+      .qr-card img { width: 152px; height: 152px; margin: 12px auto 8px; display: block; }
 
-      .appendix-section { background: #F1F5F9; padding: 56px 24px 84px; }
-      details.appendix-drawer { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 14px; }
-      details.appendix-drawer summary { font-family: var(--font-head); font-size: 16px; font-weight: 700; color: var(--navy); cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; }
-      details.appendix-drawer summary::after { content: "+"; font-size: 20px; color: var(--teal); }
-      details.appendix-drawer[open] summary::after { content: "−"; }
-      .appendix-body { padding-top: 20px; border-top: 1px solid var(--border); margin-top: 16px; }
+      details.appendix-box { background: var(--white); border: 1.5px solid var(--border); border-radius: 14px; padding: 20px 24px; margin-bottom: 16px; }
+      details.appendix-box summary { cursor: pointer; font-family: var(--font-head); font-size: 15.5px; font-weight: 700; color: var(--navy); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      details.appendix-box summary::after { content: '+ Expand'; font-size: 12px; color: var(--teal); background: var(--teal-soft); padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+      details.appendix-box[open] summary::after { content: '− Collapse'; }
+      .appendix-body { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); }
 
       @media (max-width: 960px) {
-        .cover-grid, .grid-2, .grid-3, .grid-4, .impact-grid, .closing-grid, .fin-layout, .kpi-strip { grid-template-columns: 1fr; }
-        .col-divider, .kpi-cell + .kpi-cell { border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 20px; }
-        .kpi-strip { gap: 16px; }
-        .mvp-strip { flex-direction: column; align-items: flex-start; gap: 12px; }
-        .mvp-divider { display: none; }
-        .chapter-rail, .hud-chapter { display: none; }
-        .chapter { min-height: auto; padding: 88px 18px 56px; }
+        .hero-grid, .grid-2, .grid-3, .grid-4, .rail-grid { grid-template-columns: 1fr; }
+        .clock-track, .odo-grid { grid-template-columns: repeat(2, 1fr); }
+        .chapter-rail { display: none; }
       }
-      @media (max-width: 600px) { .qr-grid { grid-template-columns: 1fr; } .hud-link { display: none; } }
+      @media (max-width: 700px) {
+        .hud-chapter, .hud-link { display: none; }
+        .chapter { padding: 78px 18px 52px; }
+        .clock-track, .odo-grid { grid-template-columns: 1fr; }
+        .hotspot-btn { width: 32px; height: 32px; font-size: 17px; }
+      }
     </style>
   </head>
   <body>
     <header class="pitch-hud">
       <div class="hud-progress" id="hudProgress"></div>
       <div class="hud-inner">
-        <a class="hud-brand" href="/"><img src="/pitch/nephroguard_logo_badge.png" alt="NephroGuard emblem" /><span>NephroGuard</span></a>
-        <div class="hud-chapter" id="hudChapter">01 / 13 &middot; COVER</div>
+        <a class="hud-brand" href="/">
+          <img src="/pitch/nephroguard_logo_badge.webp" alt="NephroGuard" width="32" height="32" />
+          <span>NephroGuard</span>
+        </a>
+        <div class="hud-chapter" id="hudChapter">01 / 13 · COVER</div>
         <div class="hud-actions">
-          <a class="hud-link" href="#ch-prototype">30s (1.5&times;) Demo</a>
-          <a class="hud-link" href={GSLIDES_V8_URL} target="_blank" rel="noopener noreferrer">v8 Google Slides &#8599;</a>
-          <a class="hud-cta" href="/pitch/NephroGuard_Pitch_Deck_v8_Creativa.pdf" download>v8 PDF &#8595;</a>
+          <a class="hud-link" href="#ch-prototype">30s Demo</a>
+          <a class="hud-link" href={GSLIDES_V9_URL} target="_blank" rel="noopener noreferrer">v9 Google Slides &#8599;</a>
+          <a class="hud-cta" href={PDF_V9_URL} download>v9 PDF &#8595;</a>
         </div>
       </div>
     </header>
 
-    <nav class="chapter-rail" aria-label="Pitch chapters">
+    <nav class="chapter-rail" id="chapterRail" aria-label="Pitch chapters">
       <a class="rail-dot active" href="#ch-cover" title="01 Cover"></a>
       <a class="rail-dot" href="#ch-problem" title="02 Problem"></a>
       <a class="rail-dot" href="#ch-solution" title="03 Solution"></a>
-      <a class="rail-dot" href="#ch-prototype" title="04 Live Prototype (1.5x)"></a>
-      <a class="rail-dot" href="#ch-impact" title="05 Clinical Impact"></a>
-      <a class="rail-dot" href="#ch-segment" title="06 Target Segment & Validation"></a>
+      <a class="rail-dot" href="#ch-prototype" title="04 Prototype &amp; Impact"></a>
+      <a class="rail-dot" href="#ch-segment" title="05 Target Segment"></a>
+      <a class="rail-dot" href="#ch-validation" title="06 Validation"></a>
       <a class="rail-dot" href="#ch-market" title="07 Market Size"></a>
-      <a class="rail-dot" href="#ch-competitors" title="08 Competitors"></a>
-      <a class="rail-dot" href="#ch-business" title="09 Business Model"></a>
-      <a class="rail-dot" href="#ch-roadmap" title="10 Roadmap"></a>
-      <a class="rail-dot" href="#ch-financials" title="11 Phased Financials & ROI"></a>
+      <a class="rail-dot" href="#ch-competitors" title="08 Competitive GAP"></a>
+      <a class="rail-dot" href="#ch-bmc" title="09 Business Model"></a>
+      <a class="rail-dot" href="#ch-roadmap" title="10 Milestones"></a>
+      <a class="rail-dot" href="#ch-financials" title="11 Financials &amp; ROI"></a>
       <a class="rail-dot" href="#ch-team" title="12 Team"></a>
-      <a class="rail-dot" href="#ch-ask" title="13 The Ask"></a>
-      <a class="rail-dot" href="#ch-closing" title="Closing & QRs"></a>
+      <a class="rail-dot" href="#ch-ask" title="13 Services Ask &amp; QRs"></a>
     </nav>
 
     <main>
-      <!-- 01 COVER -->
-      <section class="chapter dark" id="ch-cover" data-label="01 / 13 · COVER">
+      <!-- 01 HERO COVER (Immediate LCP — No opacity:0 reveal trapping first paint) -->
+      <section class="hero-section" id="ch-cover" data-label="01 / 13 · COVER">
         <div class="wrap">
-          <div class="cover-grid">
-            <div class="reveal">
-              <span class="pill pill-navy">Creativa Alexandria &middot; HealthTech</span>
-              <h1 class="hero-display" style="margin-top: 18px;">NephroGuard</h1>
-              <p style="font-family: var(--font-head); font-size: clamp(1.3rem, 2.4vw, 1.85rem); font-weight: 700; color: var(--teal-mint); margin-top: 14px;">Safer Dialysis Shifts, Zero Internet Required.</p>
-              <div style="margin-top: 32px; display: inline-flex; flex-wrap: wrap; gap: 12px; align-items: center;">
-                <a class="hud-cta" href="#ch-problem" style="padding: 12px 22px; font-size: 14px;">Start the 5-Min Story &darr;</a>
-                <a class="hud-link" href="#ch-prototype" style="border: 1px solid rgba(255,255,255,0.24); padding: 11px 18px; font-size: 14px;">Watch 30s (1.5&times;) Demo &#9654;</a>
-              </div>
-              <div style="margin-top: 28px; font-family: var(--font-head); font-size: 14px; font-weight: 700; color: #CBD5E1;">
-                Pharos University (PUA) &nbsp;&middot;&nbsp; Advised by <span style="color: #FFF;">Dr. Mohamed Abdel Rahman</span>
+          <div class="hero-grid">
+            <div>
+              <span class="pill pill-navy">Creativa Alexandria · HealthTech Pitch (v9)</span>
+              <h1 class="hero-display" style="margin-top: 18px;">
+                4 Hours. 3 Times a Week.<br />
+                <span style="color: var(--teal-mint);">Zero Internet Required.</span>
+              </h1>
+              <p style="font-size: 1.18rem; color: #E2E8F0; margin-top: 18px; max-width: 540px;">
+                Turning paper-blind Egyptian dialysis units into safe, connected wards—without Wi-Fi dependencies.
+              </p>
+              <p style="font-family: var(--font-head); font-size: 14px; font-weight: 700; color: #CBD5E1; margin-top: 20px;">
+                Pharos University (PUA) &nbsp;&middot;&nbsp; Advised by Dr. Mohamed Abdel Rahman
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px;">
+                <a class="hud-cta" href="#ch-problem" style="padding: 12px 22px; font-size: 14px;">Begin 5-Minute Story &#8595;</a>
+                <a class="hud-cta" href="#ch-prototype" style="background: rgba(19,64,116,0.75); padding: 12px 22px; font-size: 14px;">Watch 30s Demo &#9654;</a>
               </div>
             </div>
-            <div class="reveal"><img class="cover-emblem" src="/pitch/nephroguard_logo_badge.png" alt="NephroGuard Shield-Kidney Logo" /></div>
+            <div class="hero-plate" id="heroParallax">
+              <img
+                src="/pitch/hero_dialysis_ward.webp"
+                alt="Clinician reviewing dialysis session status beside patient chair"
+                width="1376"
+                height="768"
+                fetchpriority="high"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
           </div>
           <div class="partner-bar">
-            <img src="/pitch/partners_white.png" alt="ITIDA, TIEC, Creativa, The Venture X" />
-            <span style="font-family: var(--font-mono); font-size: 12px; color: #94A3B8;">SCROLL TO ADVANCE &middot; V8 DECK</span>
+            <img src="/pitch/partners_white.png" alt="ITIDA, TIEC, Creativa, and Venture X logos" width="380" height="40" />
+            <span style="font-family: var(--font-mono); font-size: 12px; color: #94A3B8;">Scroll or tap dot rail · 13-Slide Executive Flow</span>
           </div>
         </div>
       </section>
 
-      <!-- 02 PROBLEM -->
-      <section class="chapter" id="ch-problem" data-label="02 / 13 · THE PROBLEM">
+      <!-- 02 PROBLEM: EMOTIONAL CRISIS + INTERACTIVE 4-HOUR SHIFT CLOCK -->
+      <section class="chapter dark problem-bg" id="ch-problem" data-label="02 / 13 · THE PROBLEM">
+        <img
+          class="problem-photo"
+          src="/pitch/problem_paper_chart.webp"
+          alt="Stacked handwritten dialysis clinic flowsheets"
+          width="1200"
+          height="670"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="problem-scrim"></div>
         <div class="wrap">
-          <div class="kicker">The Problem</div>
-          <h2 class="claim-title">Paper Logs Blind Decision Makers &mdash; Deadly for Dialysis Patients</h2>
+          <div class="kicker">02 · Patient Safety &amp; Institutional Cash Loss</div>
+          <h2 class="claim-title">Paper Blind Spots Cost Lives &mdash; and 80,000 EGP/Patient</h2>
+
+          <div class="grid-2" style="align-items: stretch;">
+            <article class="blade-card anim-card">
+              <span class="pill pill-red">Patient &amp; Ward Safety Crisis</span>
+              <h3 style="font-family: var(--font-head); font-size: 1.55rem; margin-top: 14px;">60+ Missed Logs &middot; Zero Patient Visibility</h3>
+              <ul style="margin-top: 16px; padding-left: 18px; color: #E2E8F0; font-size: 15.5px; line-height: 1.55; display: flex; flex-direction: column; gap: 10px;">
+                <li><strong>Deirb Negm (2018):</strong> 3 patients died &amp; 30+ collapsed during dialysis after unlogged unit maintenance failures stayed invisible.</li>
+                <li><strong>Giza (Jan 2026):</strong> Dialysis-ward death triggered MoH inspection of scattered paper charts; chronic patients still cannot track their own vitals.</li>
+              </ul>
+              <div style="margin-top: 18px; font-family: var(--font-mono); font-size: 11.5px; color: #FCA5A5;">
+                Sources: Daily News Egypt 2018 · Masrawy Jan 2026 · Alexandria Field Audit
+              </div>
+            </article>
+
+            <article class="blade-card cash anim-card">
+              <span class="pill pill-navy">Institutional Cash Loss</span>
+              <h3 style="font-family: var(--font-head); font-size: 1.55rem; margin-top: 14px;">~80,000 EGP / Patient / Year Lost</h3>
+              <ul style="margin-top: 16px; padding-left: 18px; color: #E2E8F0; font-size: 15.5px; line-height: 1.55; display: flex; flex-direction: column; gap: 10px;">
+                <li><strong>Avoidable Clinical Waste:</strong> ~65–80K EGP lost inside ~260K/yr annual care spend (ER stays, 25% excess anemia drugs, clotted filters).</li>
+                <li><strong>Paper Errors &amp; Inflation:</strong> <strong>14&times;</strong> higher paper error rate (35.7% vs. 2.5%) while clinic supplies climb <strong>+13.9%</strong>.</li>
+              </ul>
+              <div style="margin-top: 18px; font-family: var(--font-mono); font-size: 11.5px; color: var(--teal-mint);">
+                Sources: Saudi Pharm J PMC4281619 · Milani 2011 · CAPMAS 2026
+              </div>
+            </article>
+          </div>
+
+          <!-- Interactive 4-Hour Shift Clock -->
+          <div class="shift-panel">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+              <div>
+                <div style="font-family: var(--font-mono); font-size: 11.5px; color: var(--teal-mint); text-transform: uppercase;">Interactive 4-Hour Dialysis Shift Clock</div>
+                <div style="font-family: var(--font-head); font-size: 15px; font-weight: 700; color: var(--white);" id="shiftTitle">Compare a paper ward vs. NephroGuard across one 4-hour session:</div>
+              </div>
+              <div style="display: flex; gap: 8px;" role="group" aria-label="Shift simulation mode">
+                <button type="button" class="seg-btn active" id="btnPaperShift" aria-pressed="true">Paper Chart Ward</button>
+                <button type="button" class="seg-btn" id="btnNgShift" aria-pressed="false">NephroGuard Ward</button>
+              </div>
+            </div>
+            <div class="clock-track" id="shiftClockTrack">
+              <div class="clock-step">
+                <div style="font-family: var(--font-mono); font-size: 12px; color: #94A3B8;">00:00 · START</div>
+                <div style="font-weight: 700; margin-top: 4px;">Handwritten Intake</div>
+                <div style="font-size: 13px; color: #CBD5E1; margin-top: 4px;">Prior labs arrive via WhatsApp photo; target weight estimated.</div>
+              </div>
+              <div class="clock-step">
+                <div style="font-family: var(--font-mono); font-size: 12px; color: #94A3B8;">01:40 · DRIFT</div>
+                <div style="font-weight: 700; margin-top: 4px;">Silent Pressure Drop</div>
+                <div style="font-size: 13px; color: #CBD5E1; margin-top: 4px;">Fluid curve diverges unnoticed while nurse charts 6 other beds.</div>
+              </div>
+              <div class="clock-step alert-red">
+                <div style="font-family: var(--font-mono); font-size: 12px; color: #FCA5A5;">02:40 · CRISIS</div>
+                <div style="font-weight: 700; margin-top: 4px; color: #FCA5A5;">Sudden BP Collapse</div>
+                <div style="font-size: 13px; color: #FECACA; margin-top: 4px;">Emergency halt, clotted circuit wasted, potential ER transfer.</div>
+              </div>
+              <div class="clock-step">
+                <div style="font-family: var(--font-mono); font-size: 12px; color: #94A3B8;">04:00 · COST</div>
+                <div style="font-weight: 700; margin-top: 4px;">~80K EGP Annual Bleed</div>
+                <div style="font-size: 13px; color: #CBD5E1; margin-top: 4px;">Patient leaves uninformed; clinic absorbs wasted filter &amp; risk.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hemodynamic Waveform Scroll Bridge -->
+      <div class="wave-divider" aria-hidden="true">
+        <svg class="wave-svg" viewBox="0 0 1120 54" fill="none">
+          <path
+            id="ecgWavePath"
+            d="M0 28 L180 28 L205 10 L225 46 L245 28 L420 28 L440 48 L465 8 L490 28 L720 28 L740 12 L762 44 L782 28 L1120 28"
+            stroke="#00A896"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+
+      <!-- 03 SOLUTION + 4 REAL OPEN-SOURCE SCREENSHOTS -->
+      <section class="chapter cv-auto" id="ch-solution" data-label="03 / 13 · THE SOLUTION">
+        <div class="wrap">
+          <div class="kicker">03 · Zero Internet Required</div>
+          <h2 class="claim-title">One Offline App for Doctors, Nurses &amp; Patients</h2>
+
           <div class="grid-3">
-            <div class="col-open red reveal">
-              <div class="big-stat" style="color: var(--red);">14&times;</div>
-              <h3 style="font-family: var(--font-head); font-size: 17px;">HIGHER PAPER ERROR RATE</h3>
-              <p style="color: var(--muted); font-size: 17px; margin: 10px 0 26px;">35.7% handwritten vs. 2.5% electronic</p>
-              <span class="pill pill-red">PMC4281619 &middot; Saudi Pharm J</span>
+            <div style="border-top: 5px solid var(--teal); padding-top: 16px;">
+              <span class="pill pill-teal">01 · Paperless Charts</span>
+              <h3 style="font-family: var(--font-head); font-size: 1.25rem; margin: 12px 0 6px;">Live Vitals &amp; History Offline</h3>
+              <p style="color: var(--muted); font-size: 15px;">Replaces loose bedside sheets with clean patient &amp; dry-weight records—with zero internet dependency.</p>
             </div>
-            <div class="col-open red col-divider reveal">
-              <div class="big-stat" style="color: var(--red);">91%</div>
-              <h3 style="font-family: var(--font-head); font-size: 17px;">PREVENTABLE DOSING ERRORS</h3>
-              <p style="color: var(--muted); font-size: 17px; margin: 10px 0 26px;">6&times; major bleeding when unchecked (63% vs 11%)</p>
-              <span class="pill pill-red">Hug 2009 &middot; Milani 2011</span>
+            <div style="border-top: 5px solid var(--teal); padding-top: 16px;">
+              <span class="pill pill-teal">02 · Safe Dosing Guard</span>
+              <h3 style="font-family: var(--font-head); font-size: 1.25rem; margin: 12px 0 6px;">Blocks Risky Prescriptions</h3>
+              <p style="color: var(--muted); font-size: 15px;">Double-checks kidney drug doses and safe fluid-removal limits before harm reaches the chair.</p>
             </div>
-            <div class="col-open navy col-divider reveal">
-              <div class="big-stat" style="color: var(--navy);">~25m</div>
-              <h3 style="font-family: var(--font-head); font-size: 17px;">WASTED PER NURSE SHIFT</h3>
-              <p style="color: var(--muted); font-size: 17px; margin: 10px 0 26px;">1:6 nurse ratio &middot; 13.9% supply inflation</p>
-              <span class="pill pill-ice">Alexandria Audit &middot; CAPMAS 2026</span>
+            <div style="border-top: 5px solid var(--red); padding-top: 16px;">
+              <span class="pill pill-red">03 · Early Crash Alerts</span>
+              <h3 style="font-family: var(--font-head); font-size: 1.25rem; margin: 12px 0 6px;">Warns Staff Before Collapse</h3>
+              <p style="color: var(--muted); font-size: 15px;">Spots dangerous blood-pressure drops early and sends 1-tap actions straight to the nurse.</p>
+            </div>
+          </div>
+
+          <div style="margin-top: 42px; padding-top: 24px; border-top: 1.5px solid var(--border);">
+            <div style="font-family: var(--font-head); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--teal); margin-bottom: 16px; text-transform: uppercase;">
+              Built on Peer-Reviewed Open-Source Medical Products (Click + to Inspect Evidence)
+            </div>
+            <div class="grid-4">
+              <div class="os-card">
+                <img src="/pitch/os_mimic.webp" alt="MIT-LCP mimic-code repository screenshot" width="640" height="376" loading="lazy" decoding="async" />
+                <div class="os-body">
+                  <div>
+                    <div style="font-family: var(--font-head); font-weight: 700; font-size: 14.5px;">MIT MIMIC-IV Code</div>
+                    <div style="font-size: 13px; color: var(--muted);">Critical-care vitals &amp; bounds</div>
+                  </div>
+                  <button type="button" class="drawer-toggle" data-drawer="drw-mimic">+ Citation <span>&#9662;</span></button>
+                  <div class="drawer-content" id="drw-mimic">Powers physiological telemetry checks validated on MIT-LCP ICU cohorts.</div>
+                </div>
+              </div>
+              <div class="os-card">
+                <img src="/pitch/os_firely.webp" alt="Firely HL7 FHIR SDK repository screenshot" width="640" height="376" loading="lazy" decoding="async" />
+                <div class="os-body">
+                  <div>
+                    <div style="font-family: var(--font-head); font-weight: 700; font-size: 14.5px;">Firely Health Standard</div>
+                    <div style="font-size: 13px; color: var(--muted);">Interoperable patient records</div>
+                  </div>
+                  <button type="button" class="drawer-toggle" data-drawer="drw-firely">+ Citation <span>&#9662;</span></button>
+                  <div class="drawer-content" id="drw-firely">Exports hospital-grade structured records (HL7 FHIR R4) so clinics own their data.</div>
+                </div>
+              </div>
+              <div class="os-card">
+                <img src="/pitch/os_kdigo.webp" alt="KDIGO clinical guidelines portal screenshot" width="640" height="376" loading="lazy" decoding="async" />
+                <div class="os-body">
+                  <div>
+                    <div style="font-family: var(--font-head); font-weight: 700; font-size: 14.5px;">KDIGO &amp; Drug Safety</div>
+                    <div style="font-size: 13px; color: var(--muted);">Global kidney &amp; anemia guardrails</div>
+                  </div>
+                  <button type="button" class="drawer-toggle" data-drawer="drw-kdigo">+ Citation <span>&#9662;</span></button>
+                  <div class="drawer-content" id="drw-kdigo">Deterministic renal dosing &amp; DDInter drug-safety rules (32% &rarr; 100% guideline adherence).</div>
+                </div>
+              </div>
+              <div class="os-card">
+                <img src="/pitch/os_shap.webp" alt="SHAP explainable AI repository screenshot" width="640" height="376" loading="lazy" decoding="async" />
+                <div class="os-body">
+                  <div>
+                    <div style="font-family: var(--font-head); font-weight: 700; font-size: 14.5px;">Explainable Risk (SHAP)</div>
+                    <div style="font-size: 13px; color: var(--muted);">Transparent clinical alert drivers</div>
+                  </div>
+                  <button type="button" class="drawer-toggle" data-drawer="drw-shap">+ Citation <span>&#9662;</span></button>
+                  <div class="drawer-content" id="drw-shap">Doctors see the top physiological drivers behind every alert—zero black-box guessing.</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 03 SOLUTION -->
-      <section class="chapter" id="ch-solution" data-label="03 / 13 · THE SOLUTION">
+      <!-- 04 LIVE PROTOTYPE (1.5x FILM + 1-SENTENCE IMPACT STRIP) -->
+      <section class="chapter cv-auto" id="ch-prototype" data-label="04 / 13 · PROTOTYPE & IMPACT">
         <div class="wrap">
-          <div class="kicker">The Solution</div>
-          <h2 class="claim-title">One Offline Platform Built for Both Doctors &amp; Nurses</h2>
-          <div class="grid-3">
-            <div class="col-open reveal">
-              <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:20px; flex-wrap:wrap;"><span class="pill pill-red">Catch 1 &middot; Blindspot</span><span class="pill pill-teal">LIVE</span></div>
-              <h3 style="font-family: var(--font-head); font-size: 21px; margin-bottom: 12px;">Paper Digitization &amp; EHR</h3>
-              <p style="color: var(--muted); font-size: 17px; margin-bottom: 34px;">Offline dry weight, access, viral status &amp; history</p>
-              <div style="font-family: var(--font-head); font-size: 12.5px; font-weight: 700; color: var(--subtle);">HL7 FHIR R4 (Firely SDK)</div>
-            </div>
-            <div class="col-open red col-divider reveal">
-              <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:20px; flex-wrap:wrap;"><span class="pill pill-red">Catch 2 &middot; Toxic Dose</span><span class="pill pill-teal">LIVE / FP*</span></div>
-              <h3 style="font-family: var(--font-head); font-size: 21px; margin-bottom: 12px;">Research-Based CDSS</h3>
-              <p style="color: var(--muted); font-size: 17px; margin-bottom: 34px;">Dosing safety &amp; clinical guardrails for MDs &amp; nurses</p>
-              <div style="font-family: var(--font-head); font-size: 12.5px; font-weight: 700; color: var(--subtle);">KDIGO &middot; DDInter &middot; AnemiaCare HD</div>
-            </div>
-            <div class="col-open col-divider reveal">
-              <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:20px; flex-wrap:wrap;"><span class="pill pill-red">Catch 3 &middot; Crash Risk</span><span class="pill pill-teal">LIVE / PROTO</span></div>
-              <h3 style="font-family: var(--font-head); font-size: 21px; margin-bottom: 12px;">Advanced Risk Predictions</h3>
-              <p style="color: var(--muted); font-size: 17px; margin-bottom: 34px;">Live intradialytic crash &amp; chronic complication alerts</p>
-              <div style="font-family: var(--font-head); font-size: 12.5px; font-weight: 700; color: var(--subtle);">MIT MIMIC-IV &middot; TreeSHAP</div>
-            </div>
-          </div>
-        </div>
-      </section>
+          <div class="kicker">04 · Live Prototype &amp; Proven Research Impact</div>
+          <h2 class="claim-title">Live Prototype: Catching Dialysis Crashes 1 Hour Early</h2>
 
-      <!-- 04 LIVE PROTOTYPE (1.5x FILM + OPEN-SOURCE PROOF BEAT) -->
-      <section class="chapter" id="ch-prototype" data-label="04 / 13 · LIVE PROTOTYPE">
-        <div class="wrap">
-          <div class="kicker">Live Prototype</div>
-          <h2 class="claim-title">Watch Guided Onboarding &amp; Live Safety in 30 Seconds (1.5&times;)</h2>
-          <div class="video-stage reveal">
-            <video controls playsinline preload="metadata" poster="/pitch/pitch_film_v4_poster.png">
+          <div class="video-stage">
+            <video controls playsinline preload="none" poster="/pitch/pitch_film_v4_poster.webp">
               <source src="/pitch/nephroguard_pitch_film_v4_1.5x.mp4" type="video/mp4" />
             </video>
           </div>
-          <div style="margin-top:20px; text-align:center;">
-            <span class="pill pill-teal">Doctor Desktop: LIVE &nbsp;&middot;&nbsp; Open-Source Clinical AI &nbsp;&middot;&nbsp; Nurse Bedside App: Prototype</span>
+
+          <div style="max-width: 960px; margin: 18px auto 0; background: var(--teal-soft); border-radius: 12px; padding: 16px 22px; text-align: center;">
+            <span style="font-family: var(--font-head); font-weight: 700; color: var(--teal); font-size: 15px;">
+              Clinical Research Proof: Forecasts BP crashes 1 hour early (+56% mortality odds if missed) &middot; Cuts serious kidney-drug bleeding 6&times;
+            </span>
           </div>
         </div>
       </section>
 
-      <!-- 05 CLINICAL IMPACT (NEW 2-SENTENCE RESEARCH IMPACT SLIDE) -->
-      <section class="chapter" id="ch-impact" data-label="05 / 13 · CLINICAL IMPACT">
+      <!-- 05 TARGET SEGMENT: INTERACTIVE DIALYSIS BAY + HOTSPOTS -->
+      <section class="chapter cv-auto" id="ch-segment" data-label="05 / 13 · TARGET SEGMENT">
         <div class="wrap">
-          <div class="kicker">Clinical Impact &middot; Research-Grounded Risk Prediction</div>
-          <h2 class="claim-title">Open-Source AI Forecasts Dialysis Crashes 1 Hour Early</h2>
-          <div class="impact-grid reveal">
-            <div class="dark-block">
-              <span class="pill pill-navy">Lee et al. &middot; CJASN 2021</span>
-              <div style="font-family:var(--font-head); font-size:clamp(2.5rem, 4vw, 3.3rem); font-weight:800; color:var(--teal-mint); margin-top:16px; line-height:1;">0.94 AUROC</div>
-              <div style="font-family:var(--font-head); font-size:15.5px; font-weight:700; margin-top:8px;">Forecasts IDH up to 1 hr before onset</div>
-              <div style="border-top:1.5px solid var(--admiral); margin-top:22px; padding-top:18px;">
-                <div style="font-family:var(--font-head); font-size:17.5px; font-weight:700; color:#FCA5A5;">+56% Mortality Odds (OR 1.56)</div>
-                <div style="font-size:13.5px; color:#CBD5E1; margin-top:4px;">Flythe et al., JASN 2015 (Nadir90 SBP &lt; 90)</div>
+          <div class="kicker">05 · Customer Segment &amp; Buyer Headaches</div>
+          <h2 class="claim-title">Who Hurts Today &mdash; Egypt's 380 Private &amp; NGO Units</h2>
+
+          <div class="grid-2">
+            <div>
+              <div class="bay-stage">
+                <img src="/pitch/ward_shift_anatomy.webp" alt="Interactive hemodialysis treatment bay stations" width="1200" height="670" loading="lazy" decoding="async" />
+                <button type="button" class="hotspot-btn active" style="left: 25%; top: 44%;" data-bay="md" aria-label="Inspect Medical Director station">+</button>
+                <button type="button" class="hotspot-btn" style="left: 55%; top: 48%;" data-bay="nurse" aria-label="Inspect Bedside Nurse tablet station">+</button>
+                <button type="button" class="hotspot-btn" style="left: 81%; top: 40%;" data-bay="cfo" aria-label="Inspect Clinic Owner workstation">+</button>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-top: 10px;">
+                Tap each <strong>+</strong> pin on the ward diagram or select a stakeholder below.
               </div>
             </div>
-            <div style="border-left:6px solid var(--teal); padding-left:28px;">
-              <p style="font-family:var(--font-head); font-size:clamp(1.15rem, 1.85vw, 1.45rem); font-weight:700; line-height:1.4; color:var(--navy);">
-                Our risk engine runs on open-source MIT MIMIC-IV telemetry filtering and peer-reviewed real-time IDH prediction (Lee et al., CJASN 2021), forecasting blood-pressure crashes up to 1 hour ahead at 0.94 AUROC.
-              </p>
-              <p style="font-size:clamp(1.05rem, 1.5vw, 1.25rem); color:var(--muted); line-height:1.45; margin-top:22px;">
-                Acting before Nadir90 drops&mdash;linked to 56% higher mortality odds (Flythe et al., JASN 2015)&mdash;turns reactive emergencies into 1-tap prevention, paired with 6&times; lower renal bleeding risk.
-              </p>
-            </div>
-          </div>
-          <div class="reveal" style="margin-top:32px; background:var(--teal-soft); border-radius:10px; padding:15px 20px; text-align:center; font-family:var(--font-head); font-size:13.5px; font-weight:700; color:var(--teal);">
-            Built on Verified Open-Source Foundations: MIT-LCP/mimic-code &middot; TreeSHAP (shap) &middot; KDIGO / DDInter &middot; Firely HL7 FHIR R4 &middot; Mendeley 12,404 HD Cohort
-          </div>
-        </div>
-      </section>
 
-      <!-- 06 TARGET SEGMENT, VALIDATION & GTM -->
-      <section class="chapter" id="ch-segment" data-label="06 / 13 · SEGMENT & VALIDATION">
-        <div class="wrap">
-          <div class="kicker">Target Segment, Validation &amp; Go-to-Market</div>
-          <h2 class="claim-title">Year-1 Target: 6 Alexandria Clinics &mdash; Hospital Validated</h2>
-          <div class="grid-2">
-            <div class="reveal">
-              <div class="seg-row"><div class="seg-num" style="color:var(--navy);">01</div><div><h3 style="font-family:var(--font-head); font-size:18px;">TARGET &middot; 6 Clinics (Year 1)</h3><p style="color:var(--muted); font-size:16px; font-weight:700; margin-top:4px;">8&ndash;20 chairs &middot; 685 EGP tariff &middot; 13.9% CPI</p></div></div>
-              <div class="seg-row"><div class="seg-num">02</div><div><h3 style="font-family:var(--font-head); font-size:18px; color:var(--teal);">VALIDATION &middot; Real Hospital Contracts</h3><p style="color:var(--muted); font-size:16px; font-weight:700; margin-top:4px;">El-Mowasah Univ. &amp; Students' Pediatric &middot; Saudi German interview</p></div></div>
-              <div class="seg-row"><div class="seg-num" style="background:var(--ice);">03</div><div><h3 style="font-family:var(--font-head); font-size:18px; color:var(--teal);">GTM &middot; Demos + Free 3-Mo Maintenance</h3><p style="color:var(--muted); font-size:16px; font-weight:700; margin-top:4px;">10&ndash;15 owner demos &middot; Contracted clinical impact &middot; 0-CapEx option</p></div></div>
-            </div>
-            <div class="reveal" style="text-align:center;">
-              <img src="/pitch/egypt_map.png" alt="Egypt Geographic Rollout Map" style="width:100%; max-height:380px; object-fit:contain;" />
-              <div style="font-family:var(--font-head); font-size:13.5px; font-weight:700; color:var(--teal); margin-top:12px;">Alexandria &rarr; Cairo / Delta &rarr; MoHP B2G &amp; MENA</div>
+            <div>
+              <div class="light-tabs" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
+                <button type="button" class="seg-btn active" data-bay="md">01 · Medical Director</button>
+                <button type="button" class="seg-btn" data-bay="nurse">02 · Bedside Nurse</button>
+                <button type="button" class="seg-btn" data-bay="cfo">03 · Clinic Owner</button>
+              </div>
+              <div class="hotspot-card" id="bayCard">
+                <span class="pill pill-navy" id="bayPill">01 · Clinical Buyer (8–20 Chairs)</span>
+                <h3 style="font-family: var(--font-head); font-size: 1.45rem; margin-top: 12px;" id="bayHead">Medical Director · Shift Blind Spots</h3>
+                <p style="color: var(--muted); font-size: 15.5px; margin-top: 10px;" id="bayBody">
+                  Supervises 25–40 dialysis beds across hectic shifts—exposed to missed vital crashes, unadjusted kidney prescriptions, and malpractice liability.
+                </p>
+                <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--teal);" id="bayProof">
+                  Beachhead Focus: Alexandria (8–20 chairs · 25–60 active chronic patients per unit)
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 07 MARKET SIZE (APRIL 2024 EGYPT MoH + POST-380 HORIZON) -->
-      <section class="chapter" id="ch-market" data-label="07 / 13 · MARKET SIZE">
+      <!-- 06 VALIDATION RESULTS (IMMEDIATELY AFTER SEGMENTATION) -->
+      <section class="chapter cv-auto" id="ch-validation" data-label="06 / 13 · VALIDATION">
         <div class="wrap">
-          <div class="kicker">Market Size (Bottom-Up &middot; Egypt MoH April 2024)</div>
-          <h2 class="claim-title">Egypt's 380 Private &amp; NGO Units Anchor a 24.48M EGP/yr Base</h2>
+          <div class="kicker">06 · Validation Results &amp; Buying-Power Proof</div>
+          <h2 class="claim-title">Validated in Major Alexandria Hospitals &mdash; Ready for Clinic Rollout</h2>
+
           <div class="grid-2">
-            <div class="reveal"><img src="/pitch/v8_tam_sam_som.png" alt="Egypt April 2024 TAM SAM SOM Breakdown" style="width:100%; display:block;" /></div>
-            <div class="dark-block reveal">
-              <span class="pill pill-navy">Bottom-Up Equation</span>
-              <div style="font-family:var(--font-head); font-size:22px; font-weight:700; margin-top:18px; line-height:1.35;">17,000 Private/NGO Pts<br />&times; 120 EGP/mo &times; 12</div>
-              <div style="font-family:var(--font-head); font-size:28px; font-weight:800; color:var(--teal-mint); margin-top:12px;">= 24.48M EGP / yr SAM</div>
-              <div style="border-top:1.5px solid var(--admiral); margin-top:20px; padding-top:16px;">
-                <div style="font-family:var(--font-head); font-size:12px; font-weight:700; color:var(--teal-mint);">AFTER 380 PRIVATE UNITS?</div>
-                <ul style="list-style:none; font-size:15px; color:#E2E8F0; margin-top:8px; display:flex; flex-direction:column; gap:6px;">
-                  <li>&bull; ~397 MoHP Public Wards (84.96M TAM)</li>
-                  <li>&bull; Online AI/CDSS ARPU Upsell (120 &rarr; 180+)</li>
-                  <li>&bull; GCC &amp; MENA Regional Expansion</li>
+            <div>
+              <img src="/pitch/v8_validation_chart.webp" alt="Clinical and engineering validation snapshot chart" width="1000" height="528" style="width: 100%; height: auto; display: block; border-radius: 12px;" loading="lazy" decoding="async" />
+            </div>
+            <div style="border-left: 1.5px solid var(--border); padding-left: 28px; display: flex; flex-direction: column; gap: 20px;">
+              <div>
+                <h3 style="font-family: var(--font-head); font-size: 1.15rem; color: var(--navy);">Hospital Demo Validation</h3>
+                <p style="color: var(--muted); font-size: 15px; margin-top: 4px;">
+                  Completed ward field surveys and earned demo approval at <strong>El-Mowasah University Hospital</strong> &amp; <strong>Students' Pediatric Hospital</strong>.
+                </p>
+              </div>
+              <div style="border-top: 1px solid var(--border); padding-top: 16px;">
+                <h3 style="font-family: var(--font-head); font-size: 1.15rem; color: var(--teal);">Buying-Power Discovery</h3>
+                <p style="color: var(--muted); font-size: 15px; margin-top: 4px;">
+                  Completed commercial interview with <strong>Saudi German Hospital</strong>; verified <strong>60+</strong> unchecked water logs and stressed rules across <strong>12,404</strong> real sessions.
+                </p>
+              </div>
+              <div style="border-top: 1px solid var(--border); padding-top: 16px;">
+                <h3 style="font-family: var(--font-head); font-size: 1.15rem; color: var(--amber);">Next Commercial Gate (Honest Status)</h3>
+                <p style="color: var(--muted); font-size: 15px; margin-top: 4px;">
+                  0 paid contracts signed yet &rarr; conducting 10–15 clinic owner demos to convert Year-1's first <strong>6 contracted clinics</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 MARKET SIZE: INTERACTIVE 3-STAGE EGYPT CORRIDOR STEPPER -->
+      <section class="chapter cv-auto" id="ch-market" data-label="07 / 13 · MARKET SIZE">
+        <div class="wrap">
+          <div class="kicker">07 · Bottom-Up Market Size (Egypt MoH Apr 2024 &amp; CAPMAS)</div>
+          <h2 class="claim-title">Egypt's 380 Private Clinics Anchor a 24.48M EGP/yr Base</h2>
+
+          <div class="light-tabs" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px;">
+            <button type="button" class="seg-btn active" data-mkt="som">Stage 1 · Yr-3 SOM (45 Clinics · 2.90M)</button>
+            <button type="button" class="seg-btn" data-mkt="sam">Stage 2 · Private SAM (380 Clinics · 24.48M)</button>
+            <button type="button" class="seg-btn" data-mkt="tam">Stage 3 · National &amp; Post-380 (84.96M TAM)</button>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <img src="/pitch/v8_tam_sam_som.webp" alt="Egypt April 2024 TAM SAM SOM breakdown chart" width="1100" height="665" style="width: 100%; height: auto; display: block; border-radius: 12px;" loading="lazy" decoding="async" />
+            </div>
+            <div style="background: var(--navy); color: var(--white); border-radius: 14px; padding: 28px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                <span class="pill pill-navy" id="mktBadge">YEAR-3 TARGET BEACHHEAD</span>
+                <img src="/pitch/egypt_corridor_map.png" alt="Egypt dialysis rollout corridor" width="120" height="120" style="width: 84px; height: auto; border-radius: 8px; background: #FFF; padding: 4px;" loading="lazy" decoding="async" />
+              </div>
+              <div style="font-family: var(--font-head); font-size: 2rem; font-weight: 800; color: var(--teal-mint); margin-top: 12px;" id="mktBig">2.90M EGP / yr Core SOM</div>
+              <p style="font-size: 15px; color: #E2E8F0; margin-top: 10px;" id="mktDesc">
+                Capturing 45 private &amp; NGO clinics (~2,013 patients &times; 120 EGP/mo &times; 12) in Core SaaS alone—before 47K setup licenses and Cloud Risk AI upsells.
+              </p>
+              <div style="border-top: 1.5px solid var(--admiral); margin-top: 18px; padding-top: 14px;">
+                <div style="font-family: var(--font-head); font-size: 12px; font-weight: 700; color: var(--teal-mint);">AFTER 380 PRIVATE UNITS?</div>
+                <ul style="margin-top: 8px; padding-left: 18px; font-size: 14px; color: #CBD5E1; line-height: 1.5;">
+                  <li>~397 Public MoHP Wards (59,000 national patients &rarr; 84.96M TAM)</li>
+                  <li>Online Risk AI ARPU expansion (120 &rarr; 180+ EGP/pt/mo)</li>
+                  <li>GCC &amp; MENA dialysis group expansion</li>
                 </ul>
               </div>
-              <div style="font-family:var(--font-mono); font-size:11px; color:#94A3B8; margin-top:20px;">Source: Egypt Ministry of Health, April 2024</div>
+              <div style="margin-top: 14px; font-size: 11px; color: #94A3B8;">
+                Sources: Egypt Ministry of Health (Apr 2024) &middot; CAPMAS (1,830 hospitals) &middot; NIH PMC9337895
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 08 COMPETITORS -->
-      <section class="chapter" id="ch-competitors" data-label="08 / 13 · COMPETITORS">
+      <!-- 08 COMPETITIVE MATRIX & GAP ANALYSIS -->
+      <section class="chapter cv-auto" id="ch-competitors" data-label="08 / 13 · COMPETITIVE GAP">
         <div class="wrap">
-          <div class="kicker">Competitive Advantage</div>
-          <h2 class="claim-title">Built Offline Where Cloud EHRs &amp; Paper Logs Fail</h2>
-          <div class="table-wrap reveal">
-            <table class="cmp-table">
-              <thead><tr><th>Capability</th><th class="ng">NephroGuard</th><th>FEDIS / Holool</th><th>MazMed / Apps</th><th>Free Paper</th></tr></thead>
+          <div class="kicker">08 · Competitive Matrix &amp; Market GAP</div>
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1.5px solid var(--border); padding-bottom: 16px; margin-bottom: 24px;">
+            <h2 style="font-family: var(--font-head); font-size: clamp(1.55rem, 2.8vw, 2.25rem); font-weight: 700; color: var(--navy);">
+              Offline Safety at the Chair &mdash; Where Cloud Apps &amp; Paper Fail
+            </h2>
+            <button type="button" class="seg-btn" id="btnToggleFp" aria-pressed="false" style="color: var(--navy); border-color: var(--navy);">
+              Show Live / Proto Only (Hide FP)
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="cmp-table" id="cmpTable">
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th class="ng">NephroGuard</th>
+                  <th>FEDIS / Holool</th>
+                  <th>MazMed / Apps</th>
+                  <th>Free Paper</th>
+                </tr>
+              </thead>
               <tbody>
-                <tr><td>100% Offline Clinic LAN</td><td class="ng">LIVE &check;</td><td>Cloud Only</td><td>Cloud Only</td><td>Offline &check;</td></tr>
-                <tr><td>Dialysis Vitals &amp; Nurse Flow</td><td class="ng">LIVE (Proto)</td><td>Outpatient</td><td>Limited</td><td>Manual 25m</td></tr>
-                <tr><td>Open-Source Risk &amp; Dosing AI</td><td class="ng">LIVE &check;</td><td>None</td><td>None</td><td>None</td></tr>
-                <tr><td>HL7 FHIR R4 Export</td><td class="ng">LIVE (SDK)</td><td>None</td><td>None</td><td>None</td></tr>
-                <tr><td>Dialysis Machine / Cloud ERP</td><td class="fp">FP (Planned)</td><td>Billing &check;</td><td>Billing &check;</td><td>0 EGP Upfront &check;</td></tr>
+                <tr>
+                  <td>100% Offline Clinic Wi-Fi</td>
+                  <td class="ng">LIVE</td>
+                  <td>Cloud Only</td>
+                  <td>Cloud Only</td>
+                  <td>Offline &#10003;</td>
+                </tr>
+                <tr>
+                  <td>Doctor Flow &amp; Safe Limits</td>
+                  <td class="ng">LIVE</td>
+                  <td>Outpatient</td>
+                  <td>Basic Logs</td>
+                  <td>Manual 25–45m</td>
+                </tr>
+                <tr>
+                  <td>Nurse Bedside Tablet Sync</td>
+                  <td class="proto">PROTO</td>
+                  <td>None</td>
+                  <td>Limited</td>
+                  <td>Paper Sheets</td>
+                </tr>
+                <tr class="fp-row">
+                  <td>Predictive Cloud AI Alerts</td>
+                  <td class="fp">FP (Planned)</td>
+                  <td>None</td>
+                  <td>None</td>
+                  <td>None</td>
+                </tr>
+                <tr class="fp-row">
+                  <td>Dialysis Machine Link</td>
+                  <td class="fp">FP (Planned)</td>
+                  <td>None</td>
+                  <td>None</td>
+                  <td>None</td>
+                </tr>
+                <tr class="fp-row">
+                  <td>Billing &amp; Consumables ERP</td>
+                  <td class="fp">FP (Planned)</td>
+                  <td>Billing &#10003;</td>
+                  <td>Billing &#10003;</td>
+                  <td>0 EGP Upfront &#10003;</td>
+                </tr>
               </tbody>
             </table>
           </div>
-          <p class="reveal" style="margin-top:26px; font-family:var(--font-head); font-size:14.5px; font-weight:700;">Rival Strengths Admitted: Paper is 0 EGP upfront &middot; Local apps do outpatient billing &mdash; NephroGuard owns offline dialysis safety.</p>
+          <p style="font-family: var(--font-head); font-weight: 700; font-size: 14.5px; color: var(--navy); margin-top: 20px;">
+            Market GAP: Rivals handle cloud billing/stock and paper costs 0 EGP upfront &mdash; NephroGuard owns offline clinical safety at the chair.
+          </p>
         </div>
       </section>
 
-      <!-- 09 BUSINESS MODEL -->
-      <section class="chapter" id="ch-business" data-label="09 / 13 · BUSINESS MODEL">
+      <!-- 09 BUSINESS MODEL (STRICTLY 2 STREAMS + CLINIC PAYBACK SLIDER) -->
+      <section class="chapter cv-auto" id="ch-bmc" data-label="09 / 13 · BUSINESS MODEL">
         <div class="wrap">
-          <div class="kicker">Business Model &middot; Pricing &amp; Risk Mitigation</div>
-          <h2 class="claim-title">Two Streams + Free 3-Mo Maintenance &amp; Value Pricing</h2>
-          <div class="grid-2" style="align-items:stretch;">
-            <div class="reveal" style="display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
-              <span class="pill pill-teal" style="align-self:flex-start;">Stream 1 &middot; SaaS (Value-Based Step-Up)</span>
-              <div style="display:flex; flex-direction:column;">
-                <div style="display:flex; justify-content:space-between; padding:15px 14px; border-bottom:1px solid var(--border); font-family:var(--font-head); font-size:16px; font-weight:700;"><span>Starter Offline (LIVE)</span><span>80 EGP / pt / mo</span></div>
-                <div style="display:flex; justify-content:space-between; padding:16px 14px; background:var(--teal-soft); border-radius:10px; font-family:var(--font-head); font-size:17px; font-weight:800; color:var(--teal); margin:6px 0;"><span>Core Clinic [YR-1 ANCHOR]</span><span>120 EGP / pt / mo</span></div>
-                <div style="display:flex; justify-content:space-between; padding:15px 14px; border-bottom:1px solid var(--border); font-family:var(--font-head); font-size:16px; font-weight:700;"><span>Pro Cloud CDSS &amp; Risk [YR-2]</span><span>150&ndash;180 EGP / pt / mo</span></div>
-                <div style="display:flex; justify-content:space-between; padding:15px 14px; font-family:var(--font-head); font-size:16px; font-weight:700;"><span>Enterprise B2G [YR-3]</span><span>250 EGP / pt / mo</span></div>
-              </div>
+          <div class="kicker">09 · Two Revenue Streams + Zero-Upfront Safety Net</div>
+          <h2 class="claim-title">Two Clear Revenue Streams + Zero-Upfront Safety Net</h2>
+
+          <div class="grid-2" style="align-items: stretch;">
+            <div style="background: var(--white); border: 1.5px solid var(--border); border-radius: 14px; padding: 28px;">
+              <span class="pill pill-teal">Stream 1 · Digitized Clinics (SaaS)</span>
+              <div style="font-family: var(--font-head); font-size: 2.05rem; font-weight: 800; color: var(--teal); margin-top: 16px;">120 &rarr; 180 EGP / pt / mo</div>
+              <p style="color: var(--muted); font-size: 15.5px; margin-top: 12px;">
+                Already-digitized institutions pay per active patient monthly &mdash; stepping up from Core Clinic safety to Cloud Risk Alerts as value unlocks.
+              </p>
             </div>
-            <div class="dark-block reveal" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+
+            <div style="background: var(--navy); color: var(--white); border-radius: 14px; padding: 28px;">
+              <span class="pill pill-navy">Stream 2 · Offline-First Unit License</span>
+              <div style="font-family: var(--font-head); font-size: 2.05rem; font-weight: 800; color: var(--teal-mint); margin-top: 16px;">47,000 EGP + Free 3-Mo</div>
+              <p style="font-weight: 700; font-size: 15px; margin-top: 10px;">One-time offline clinic setup &amp; Free 3-Month Maintenance.</p>
+              <p style="color: #CBD5E1; font-size: 14px; border-top: 1px solid var(--admiral); margin-top: 14px; padding-top: 12px;">
+                <strong>Cash-Constrained Clinic Policy:</strong> 0 EGP upfront option on a 24-month SaaS contract or NGO co-funding.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Unit Payback Calculator -->
+          <div style="margin-top: 26px; background: var(--white); border: 1.5px solid var(--border); border-radius: 14px; padding: 22px 26px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
               <div>
-                <span class="pill pill-navy">Stream 2 &middot; Offline Unit License</span>
-                <div style="font-family:var(--font-head); font-size:clamp(2.5rem, 4.2vw, 3.4rem); font-weight:800; color:var(--teal-mint); line-height:1; margin-top:16px;">47,000 EGP</div>
-                <div style="font-family:var(--font-head); font-size:17px; font-weight:700; margin-top:10px;">One-time LAN vault + Free 3-Mo Maintenance</div>
+                <div style="font-family: var(--font-head); font-size: 13px; font-weight: 700; color: var(--teal); text-transform: uppercase;">Interactive Clinic Value Simulator</div>
+                <label for="ptSlider" style="font-family: var(--font-head); font-size: 16px; font-weight: 700; color: var(--navy);">
+                  Active Chronic Patients in Clinic: <span id="ptCountOut" style="font-family: var(--font-mono); color: var(--teal);">45</span>
+                </label>
               </div>
-              <div style="border-top:1.5px solid var(--admiral); padding-top:14px;">
-                <div style="font-family:var(--font-head); font-size:12px; font-weight:700; color:var(--teal-mint);">CASH-CONSTRAINED CLINIC POLICY:</div>
-                <div style="font-size:15.5px; color:#E2E8F0; margin-top:6px;">0 EGP upfront option on 24-mo SaaS contract or NGO / insurer co-funding.</div>
-              </div>
+              <input type="range" id="ptSlider" min="25" max="80" value="45" style="width: min(320px, 100%); accent-color: #0D6E64;" />
             </div>
-          </div>
-          <div class="reveal" style="margin-top:26px; background:var(--teal); color:#FFF; border-radius:10px; padding:18px 22px; text-align:center; font-family:var(--font-head); font-size:16px; font-weight:700;">
-            Yr-1 / Clinic (45 pts) = 47K License + 64.8K Core SaaS = 111,800 EGP &nbsp;&middot;&nbsp; Price Scales with Online CDSS Value
-          </div>
-        </div>
-      </section>
-
-      <!-- 10 ROADMAP -->
-      <section class="chapter" id="ch-roadmap" data-label="10 / 13 · ROADMAP">
-        <div class="wrap">
-          <div class="kicker">Roadmap &amp; Prototype &rarr; MVP Estimate</div>
-          <h2 class="claim-title">8&ndash;10 Weeks to Clinic MVP &mdash; Scaling Across Years 1 to 3</h2>
-          <div class="mvp-strip reveal">
-            <div class="mvp-estimate">8&ndash;10 WEEKS</div>
-            <div class="mvp-divider"></div>
-            <div style="font-family:var(--font-head); font-size:15px; font-weight:700;">Prototype &rarr; MVP Scope: Nurse :5050 LAN Sync &middot; Staff PIN Auth &middot; 14-Digit NID &middot; 1-Click Installer</div>
-          </div>
-          <div class="grid-3">
-            <div class="reveal"><div style="font-family:var(--font-head); font-size:13px; font-weight:700; color:var(--teal);">YEAR 1 &middot; 6 CLINICS</div><div class="phase-dot" style="background:var(--teal);">1</div><span class="pill pill-teal">Pre-Grad Offline MVP</span><div style="margin-top:20px; display:flex; flex-direction:column; gap:14px;"><div class="phase-item"><span class="phase-bullet" style="background:var(--teal);"></span>1. Contracted Hospital Validation</div><div class="phase-item"><span class="phase-bullet" style="background:var(--teal);"></span>2. 6 Paying Clinics (Break-Even)</div><div class="phase-item"><span class="phase-bullet" style="background:var(--teal);"></span>3. Business Plan Student Grants</div></div></div>
-            <div class="col-divider reveal"><div style="font-family:var(--font-head); font-size:13px; font-weight:700; color:var(--admiral);">YEAR 2 &middot; 20 CLINICS</div><div class="phase-dot" style="background:var(--admiral);">2</div><span class="pill pill-ice">Cloud SaaS &amp; CDSS [FP]</span><div style="margin-top:20px; display:flex; flex-direction:column; gap:14px;"><div class="phase-item"><span class="phase-bullet" style="background:var(--admiral);"></span>4. Dialysis Machine Integration</div><div class="phase-item"><span class="phase-bullet" style="background:var(--admiral);"></span>5. Cloud CDSS &amp; Risk Alerts [FP]</div><div class="phase-item"><span class="phase-bullet" style="background:var(--admiral);"></span>6. First Class-A Clinic Network</div></div></div>
-            <div class="col-divider reveal"><div style="font-family:var(--font-head); font-size:13px; font-weight:700; color:var(--navy);">YEAR 3 &middot; 45 CLINICS</div><div class="phase-dot" style="background:var(--navy);">3</div><span class="pill pill-ice">National Scale &amp; Exit</span><div style="margin-top:20px; display:flex; flex-direction:column; gap:14px;"><div class="phase-item"><span class="phase-bullet" style="background:var(--navy);"></span>7. B2G MoHP (~397 Public Units)</div><div class="phase-item"><span class="phase-bullet" style="background:var(--navy);"></span>8. Insurers &amp; GCC / MENA Track</div><div class="phase-item"><span class="phase-bullet" style="background:var(--navy);"></span>9. Exit Strategy Ready &middot; MedGemma</div></div></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 11 ROBUST FINANCIALS (PHASED COSTS, CLOUD/UNIT, ROI & ADVANTAGE/CHALLENGE) -->
-      <section class="chapter" id="ch-financials" data-label="11 / 13 · FINANCIALS & ROI">
-        <div class="wrap">
-          <div class="kicker">Financial Projection &middot; Phased Costs, Cloud &amp; ROI</div>
-          <h2 class="claim-title">Breaks Even at 6 Clinics (Yr 1) &mdash; Phased Costs &amp; ROI Defined</h2>
-
-          <div class="kpi-strip reveal">
-            <div class="kpi-cell"><div style="font-family:var(--font-head); font-size:11.5px; font-weight:700;">YR-1 BREAK-EVEN</div><div style="font-family:var(--font-head); font-size:21px; font-weight:800; margin-top:4px;">6 Clinics &middot; Mo 11</div></div>
-            <div class="kpi-cell"><div style="font-family:var(--font-head); font-size:11.5px; font-weight:700; color:var(--teal);">PHASE ROI</div><div style="font-family:var(--font-head); font-size:21px; font-weight:800; color:var(--teal); margin-top:4px;">+14% &rarr; +73% &rarr; +120%</div></div>
-            <div class="kpi-cell"><div style="font-family:var(--font-head); font-size:11.5px; font-weight:700; color:var(--admiral);">3-YR CUMULATIVE NET</div><div style="font-family:var(--font-head); font-size:21px; font-weight:800; margin-top:4px;">3.18M EGP Base</div></div>
-            <div class="kpi-cell"><div style="font-family:var(--font-head); font-size:11.5px; font-weight:700; color:var(--teal);">CONTRACT HR</div><div style="font-family:var(--font-head); font-size:21px; font-weight:800; margin-top:4px;">2 PT Maintainers</div></div>
-          </div>
-
-          <div class="fin-layout reveal">
-            <div><img src="/pitch/v8_financial_bars.png" alt="3-Year Revenue, Phase Costs, Net Profit, and ROI Bar Chart" style="width:100%; display:block;" /></div>
-            <div class="col-divider">
-              <div style="font-family:var(--font-head); font-size:13px; font-weight:700; color:var(--teal); margin-bottom:16px;">PHASED COSTS, CLOUD &amp; VALUE PRICING</div>
-              <div class="stage-budget">
-                <div style="font-family:var(--font-head); font-size:11px; font-weight:700; color:var(--subtle);">YR 1 &middot; PRE-GRAD OFFLINE (6 UNITS) &middot; ROI +14%</div>
-                <div style="font-family:var(--font-head); font-size:19px; font-weight:800; margin-top:2px;">432K Cost &middot; 0 Cloud</div>
-                <div style="font-size:13px; color:var(--muted); margin-top:2px;">2 PT Maintainers 180K &middot; Mktg 120K &middot; LAN 48K &middot; Demo/3-Mo Maint 84K</div>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);">
+              <div>
+                <div style="font-size: 12px; color: var(--subtle); font-weight: 700;">YR-1 FEE (47K + 120 EGP SAAS)</div>
+                <div style="font-family: var(--font-mono); font-size: 1.4rem; font-weight: 700; color: var(--navy);" id="yr1RevOut">111,800 EGP</div>
               </div>
-              <div class="stage-budget teal">
-                <div style="font-family:var(--font-head); font-size:11px; font-weight:700; color:var(--teal);">YR 2 &middot; CLOUD SAAS &amp; CDSS (20 UNITS) &middot; ROI +73%</div>
-                <div style="font-family:var(--font-head); font-size:19px; font-weight:800; color:var(--teal); margin-top:2px;">986K Cost &middot; 1.8K/unit Cloud</div>
-                <div style="font-size:13px; color:var(--muted); margin-top:2px;">Cloud 281K &middot; 4 Contract HR 384K &middot; Mktg 210K &middot; Price &rarr; 150 EGP</div>
+              <div>
+                <div style="font-size: 12px; color: var(--subtle); font-weight: 700;">CLINIC ADDRESSABLE WASTE (25–80K/PT)</div>
+                <div style="font-family: var(--font-mono); font-size: 1.4rem; font-weight: 700; color: var(--teal);" id="wasteOut">~3.60M EGP/yr</div>
               </div>
-              <div class="stage-budget navy">
-                <div style="font-family:var(--font-head); font-size:11px; font-weight:700; color:var(--navy);">YR 3 &middot; NATIONAL SCALE (45 UNITS) &middot; ROI +120%</div>
-                <div style="font-family:var(--font-head); font-size:19px; font-weight:800; margin-top:2px;">1.99M Cost &middot; 1.6K/unit Cloud</div>
-                <div style="font-size:13px; color:var(--muted); margin-top:2px;">Cloud 634K &middot; 6 Maint 648K &middot; Mktg 360K &middot; PDPC/EDA &middot; Price &rarr; 180 EGP</div>
-              </div>
-            </div>
-          </div>
-          <div class="reveal" style="margin-top:24px; background:var(--navy); color:var(--teal-mint); border-radius:10px; padding:14px 18px; text-align:center; font-family:var(--font-head); font-size:13px; font-weight:700;">
-            EDGE: Low offline burn &middot; Contracted hospital validation &middot; Profit &rarr; marketing &nbsp;|&nbsp; CHALLENGE: Trust (1&ndash;2 hospitals) &rarr; Free 3-Mo Maint
-          </div>
-        </div>
-      </section>
-
-      <!-- 12 TEAM (4 CORE LEADS + DR. MOHAMED ABDEL RAHMAN) -->
-      <section class="chapter" id="ch-team" data-label="12 / 13 · TEAM">
-        <div class="wrap">
-          <div class="kicker">Team &amp; Execution</div>
-          <h2 class="claim-title">Pharos CS &amp; AI Engineering Team Guided by Senior Faculty</h2>
-          <div class="dark-block reveal" style="margin-bottom:34px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; padding:18px 24px;">
-            <span class="pill" style="background:var(--teal); color:#FFF;">Faculty Advisor</span>
-            <div style="font-family:var(--font-head); font-size:17px; font-weight:700;">Dr. Mohamed Abdel Rahman &nbsp;&middot;&nbsp; Office of the Dean, Pharos University (PUA)</div>
-          </div>
-          <div class="grid-4 reveal">
-            <div class="team-member"><img src="/pitch/team_ahmed_nassar.png" alt="Ahmed Nassar" /><div style="font-family:var(--font-head); font-weight:700; font-size:16px;">Ahmed Nassar</div><div style="font-family:var(--font-head); font-weight:700; font-size:13px; color:var(--teal); margin-top:4px;">Product &amp; Business Lead</div><div style="font-size:12.5px; color:var(--muted); margin-top:4px;">.NET 9, SQLite &amp; FHIR core</div></div>
-            <div class="team-member"><img src="/pitch/team_abdelrahman_seif.png" alt="Abdelrahman Seif" /><div style="font-family:var(--font-head); font-weight:700; font-size:16px;">Abdelrahman Seif</div><div style="font-family:var(--font-head); font-weight:700; font-size:13px; color:var(--teal); margin-top:4px;">Backend &amp; Digital Marketer</div><div style="font-size:12.5px; color:var(--muted); margin-top:4px;">Unit economics &amp; clinic GTM</div></div>
-            <div class="team-member"><img src="/pitch/team_shaza_hany.png" alt="Shaza Hany" /><div style="font-family:var(--font-head); font-weight:700; font-size:16px;">Shaza Hany</div><div style="font-family:var(--font-head); font-weight:700; font-size:13px; color:var(--teal); margin-top:4px;">AI Engineer</div><div style="font-size:12.5px; color:var(--muted); margin-top:4px;">IDH risk &amp; bedside workflows</div></div>
-            <div class="team-member"><img src="/pitch/team_aya_anwer.png" alt="Aya Anwer" /><div style="font-family:var(--font-head); font-weight:700; font-size:16px;">Aya Anwer</div><div style="font-family:var(--font-head); font-weight:700; font-size:13px; color:var(--teal); margin-top:4px;">Data &amp; Medical ETL</div><div style="font-size:12.5px; color:var(--muted); margin-top:4px;">NID &amp; clinical catalogs</div></div>
-          </div>
-          <div style="border-top:1.5px solid var(--border); margin-top:32px; padding-top:16px; text-align:center; color:var(--muted); font-size:14px;">+ 4 Pharos CS/AI Engineers (Youssef Anwar &middot; Ahmed Reda &middot; Mohamed Adel &middot; Ziad Karam) &nbsp;&middot;&nbsp; Contract-Based Part-Time Maintainer Model</div>
-        </div>
-      </section>
-
-      <!-- 13 THE ASK -->
-      <section class="chapter" id="ch-ask" data-label="13 / 13 · THE ASK">
-        <div class="wrap">
-          <div class="kicker">The Ask</div>
-          <h2 class="claim-title">Raising 48,000 EGP to Launch Year-1 Clinic Deployments</h2>
-          <div class="grid-2">
-            <div class="reveal" style="text-align:center;"><img src="/pitch/ask_donut_chart.png" alt="48,000 EGP Use of Funds Donut Chart" style="max-width:380px; width:100%; margin:0 auto; display:block;" /></div>
-            <div class="reveal">
-              <div class="ask-row"><span class="pill" style="background:var(--navy); color:#FFF; min-width:170px; text-align:center; padding:9px 14px; font-size:12.5px;">50% &middot; 24,000 EGP</span><div style="font-family:var(--font-head); font-size:17.5px; font-weight:700;">LAN Hardware &amp; Contracted Hospital Validation</div></div>
-              <div class="ask-row"><span class="pill" style="background:var(--teal); color:#FFF; min-width:170px; text-align:center; padding:9px 14px; font-size:12.5px;">40% &middot; 19,200 EGP</span><div style="font-family:var(--font-head); font-size:17.5px; font-weight:700;">Clinic Marketing, Demos &amp; GTM</div></div>
-              <div class="ask-row"><span class="pill" style="background:var(--red); color:#FFF; min-width:170px; text-align:center; padding:9px 14px; font-size:12.5px;">10% &middot; 4,800 EGP</span><div style="font-family:var(--font-head); font-size:17.5px; font-weight:700;">Mobile Sync Hardening &amp; QA</div></div>
-              <div class="dark-block" style="margin-top:22px; padding:20px 24px;">
-                <div style="font-family:var(--font-head); font-weight:700; color:var(--teal-mint); font-size:15px;">YEAR-1 GOAL: Anchor Hospital Impact &rarr; 6 Paying Clinics</div>
-                <div style="font-size:13.5px; color:#CBD5E1; margin-top:6px;">Non-Cash Doors: Mentorship &middot; Legal Incorporation &middot; GAHAR / EDA Guidance</div>
+              <div>
+                <div style="font-size: 12px; color: var(--subtle); font-weight: 700;">SHARE OF WASTE REQUIRED TO BREAK EVEN</div>
+                <div style="font-family: var(--font-mono); font-size: 1.4rem; font-weight: 700; color: var(--teal);" id="ratioOut">3.1%</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 14 CLOSING -->
-      <section class="chapter dark" id="ch-closing" data-label="CLOSING · TRY & CONTACT">
+      <!-- 10 MILESTONES & ROADMAP -->
+      <section class="chapter cv-auto" id="ch-roadmap" data-label="10 / 13 · MILESTONES">
         <div class="wrap">
-          <div class="closing-grid">
-            <div class="reveal">
-              <img class="cover-emblem" src="/pitch/nephroguard_logo_badge.png" alt="NephroGuard Emblem" style="width:170px; margin:0 0 24px 0;" />
-              <h2 class="hero-display" style="color:#FFF;">Thank You</h2>
-              <p style="font-family:var(--font-head); font-size:19px; font-weight:600; color:var(--teal-mint); margin-top:14px;">Safer Dialysis Shifts. Zero Internet Required.</p>
-              <p style="color:#CBD5E1; margin-top:8px;">Alexandria &amp; Cairo, Egypt &nbsp;&middot;&nbsp; Ready for Questions</p>
+          <div class="kicker">10 · Milestones &amp; Roadmap (Now Through Year 3)</div>
+          <h2 class="claim-title">From University Validation Today to National Scale</h2>
+
+          <div class="rail-grid">
+            <div class="rail-step">
+              <div class="rail-num" style="background: var(--teal-bright);">1</div>
+              <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--teal);">NOW</div>
+              <h3 style="font-family: var(--font-head); font-size: 1.05rem; margin: 4px 0 10px;">Traction &amp; Partners</h3>
+              <ul style="padding-left: 16px; font-size: 14px; color: var(--muted); line-height: 1.55;">
+                <li>Alexandria Univ. research</li>
+                <li>Pharos Univ. (PUA) base</li>
+                <li>El-Mowasah &amp; Pediatric demos</li>
+              </ul>
             </div>
-            <div class="qr-grid reveal">
-              <div class="qr-card"><span class="pill pill-teal">Try Mobile App</span><img src="/pitch/qr_mobile_app.png" alt="QR Code to try NephroGuard Mobile Prototype" /><div><div style="font-family:var(--font-head); font-weight:700; font-size:14px;">Scan for Mobile Prototype</div><div style="font-size:12px; color:var(--muted); margin-top:3px;">nephroguard-aicdss.vercel.app</div></div></div>
-              <div class="qr-card"><span class="pill pill-teal">Contact Us</span><img src="/pitch/qr_contact.png" alt="QR Code for Team Contact & Partner Links" /><div><div style="font-family:var(--font-head); font-weight:700; font-size:14px;">Team &amp; Partner Links</div><div style="font-size:12px; color:var(--muted); margin-top:3px;">Linktree / Partner Hub</div></div></div>
+            <div class="rail-step">
+              <div class="rail-num" style="background: var(--teal);">2</div>
+              <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--teal);">YEAR 1 · 6 CLINICS</div>
+              <h3 style="font-family: var(--font-head); font-size: 1.05rem; margin: 4px 0 10px;">MVP &amp; Clinical Gate</h3>
+              <ul style="padding-left: 16px; font-size: 14px; color: var(--muted); line-height: 1.55;">
+                <li>8–10 wk Clinic-Ready MVP</li>
+                <li>Contracted clinic rollout</li>
+                <li>ASRT / TIEC student grants</li>
+              </ul>
+            </div>
+            <div class="rail-step">
+              <div class="rail-num" style="background: var(--admiral);">3</div>
+              <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--admiral);">YEAR 2 · 20 CLINICS</div>
+              <h3 style="font-family: var(--font-head); font-size: 1.05rem; margin: 4px 0 10px;">Machines &amp; Cloud AI</h3>
+              <ul style="padding-left: 16px; font-size: 14px; color: var(--muted); line-height: 1.55;">
+                <li>Dialysis machine integration</li>
+                <li>Cloud SaaS &amp; crash alerts</li>
+                <li>First Class-A clinic group</li>
+              </ul>
+            </div>
+            <div class="rail-step">
+              <div class="rail-num" style="background: var(--navy);">4</div>
+              <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--navy);">YEAR 3 · 45 CLINICS</div>
+              <h3 style="font-family: var(--font-head); font-size: 1.05rem; margin: 4px 0 10px;">Scale &amp; Exit Track</h3>
+              <ul style="padding-left: 16px; font-size: 14px; color: var(--muted); line-height: 1.55;">
+                <li>Public B2G (~397 wards)</li>
+                <li>Insurers &amp; NKF partnerships</li>
+                <li>MedGemma AI &middot; Exit-ready</li>
+              </ul>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- 11 FINANCIAL PROJECTIONS: DE-CLUTTERED ODOMETER & TIMELINE -->
+      <section class="chapter cv-auto" id="ch-financials" data-label="11 / 13 · FINANCIALS & ROI">
+        <div class="wrap">
+          <div class="kicker">11 · Financial Projections (Cost vs. Profit &amp; ROI Timeline)</div>
+          <h2 class="claim-title">Break-Even at 6 Clinics (Yr 1) &mdash; Profit Overtakes Cost</h2>
+
+          <div class="odo-stage">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+              <div class="light-tabs" style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <button type="button" class="seg-btn active" data-fin="y1">YR 1 · Offline MVP (6)</button>
+                <button type="button" class="seg-btn" data-fin="y2">YR 2 · Cloud SaaS (20)</button>
+                <button type="button" class="seg-btn" data-fin="y3">YR 3 · Scale (45)</button>
+              </div>
+              <button type="button" class="seg-btn" id="btnDownside" aria-pressed="false" style="color: var(--red); border-color: rgba(220,38,38,0.4);">
+                Toggle −50% Downside Case
+              </button>
+            </div>
+
+            <div class="odo-grid">
+              <div class="odo-box">
+                <div style="font-size: 12px; font-weight: 700; color: var(--subtle);">PHASE TOTAL COST</div>
+                <div class="odo-val" style="color: var(--navy);" id="odoCost">432,000 EGP</div>
+                <div style="font-size: 12.5px; color: var(--muted); margin-top: 4px;" id="odoCostNote">0 Cloud &middot; 2 PT Contract Maintainers</div>
+              </div>
+              <div class="odo-box profit">
+                <div style="font-size: 12px; font-weight: 700; color: var(--teal);">PHASE NET PROFIT</div>
+                <div class="odo-val" style="color: var(--teal);" id="odoProfit">+61,000 EGP</div>
+                <div style="font-size: 12.5px; color: var(--teal); margin-top: 4px;" id="odoRevNote">Revenue 493,000 EGP &middot; Reinvested</div>
+              </div>
+              <div class="odo-box">
+                <div style="font-size: 12px; font-weight: 700; color: var(--subtle);">PHASE ROI &amp; STATUS</div>
+                <div class="odo-val" style="color: var(--teal);" id="odoRoi">+14% ROI</div>
+                <div style="font-size: 12.5px; color: var(--muted); margin-top: 4px;" id="odoStatus">Break-Even: 6 Clinics (Month 11)</div>
+              </div>
+            </div>
+
+            <div class="twin-bars">
+              <div class="bar-row">
+                <span class="bar-lbl">Phase Cost</span>
+                <div class="bar-track"><div class="bar-fill" id="barCost" style="width: 18%; background: #94A3B8;"></div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-lbl" style="color: var(--teal);">Net Profit</span>
+                <div class="bar-track"><div class="bar-fill" id="barProfit" style="width: 4%; background: var(--teal);"></div></div>
+              </div>
+            </div>
+
+            <div style="margin-top: 24px;">
+              <img src="/pitch/v9_financial_timeline.webp" alt="3-Year Cost vs. Profit and ROI timeline chart" width="1200" height="371" style="width: 100%; height: auto; display: block; border-radius: 10px;" loading="lazy" decoding="async" />
+            </div>
+
+            <button type="button" class="drawer-toggle" data-drawer="drw-fin-ledger" style="margin-top: 16px;">
+              + Expand Line-Item Cloud, HR, Marketing &amp; 3-Yr Summary Ledger <span>&#9662;</span>
+            </button>
+            <div class="drawer-content" id="drw-fin-ledger" style="padding: 12px 6px 0; font-size: 13.5px;">
+              <strong>Yr 1 (6 Clinics):</strong> 0 Cloud + 2 PT Maintainers (180K) + Mktg (120K) + LAN (48K) + Demo/Free 3-Mo Maint (84K) = 432K vs. 493K Rev (+14% ROI).<br/>
+              <strong>Yr 2 (20 Clinics):</strong> Cloud 1,800 EGP/unit/mo (281K) + 4 Contract HR (384K) + Mktg (210K) + LAN/Maint (112K) = 986K vs. 1.71M Rev (+73% ROI, Price &rarr; 150 EGP).<br/>
+              <strong>Yr 3 (45 Clinics):</strong> Cloud 1,600 EGP/unit/mo (634K) + 6 Maintainers (648K) + Mktg (360K) + PDPC/EDA/Maint (346K) = 1.99M vs. 4.38M Rev (+120% ROI, 3.18M 3-Yr Net).<br/>
+              <strong>Edge &amp; Risk:</strong> Pure software profit funds new contracts; trust hurdle at first 1–2 anchor hospitals de-risked via Free 3-Month Maintenance.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 TEAM -->
+      <section class="chapter cv-auto" id="ch-team" data-label="12 / 13 · TEAM">
+        <div class="wrap">
+          <div class="kicker">12 · Team &amp; Advisory Governance</div>
+          <h2 class="claim-title">Pharos Engineering Team Guided by Senior Faculty</h2>
+
+          <div style="background: var(--navy); color: var(--white); border-radius: 12px; padding: 16px 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 28px;">
+            <span class="pill pill-teal" style="background: var(--teal); color: var(--white);">Faculty Advisor</span>
+            <span style="font-family: var(--font-head); font-weight: 700; font-size: 16px;">Dr. Mohamed Abdel Rahman &nbsp;&middot;&nbsp; Office of the Dean, Pharos University (PUA)</span>
+          </div>
+
+          <div class="grid-4" style="text-align: center;">
+            <div>
+              <img class="team-portrait" src="/pitch/team_ahmed_nassar.png" alt="Ahmed Nassar" width="124" height="124" loading="lazy" decoding="async" />
+              <div style="font-family: var(--font-head); font-weight: 700; font-size: 16px;">Ahmed Nassar</div>
+              <div style="font-size: 13.5px; color: var(--teal); font-weight: 700;">Product &amp; Business Lead</div>
+            </div>
+            <div>
+              <img class="team-portrait" src="/pitch/team_abdelrahman_seif.png" alt="Abdelrahman Seif" width="124" height="124" loading="lazy" decoding="async" />
+              <div style="font-family: var(--font-head); font-weight: 700; font-size: 16px;">Abdelrahman Seif</div>
+              <div style="font-size: 13.5px; color: var(--teal); font-weight: 700;">Backend &amp; Growth</div>
+            </div>
+            <div>
+              <img class="team-portrait" src="/pitch/team_shaza_hany.png" alt="Shaza Hany" width="124" height="124" loading="lazy" decoding="async" />
+              <div style="font-family: var(--font-head); font-weight: 700; font-size: 16px;">Shaza Hany</div>
+              <div style="font-size: 13.5px; color: var(--teal); font-weight: 700;">AI &amp; Risk Modeling</div>
+            </div>
+            <div>
+              <img class="team-portrait" src="/pitch/team_aya_anwer.png" alt="Aya Anwer" width="124" height="124" loading="lazy" decoding="async" />
+              <div style="font-family: var(--font-head); font-weight: 700; font-size: 16px;">Aya Anwer</div>
+              <div style="font-size: 13.5px; color: var(--teal); font-weight: 700;">Clinical Data Lead</div>
+            </div>
+          </div>
+
+          <p style="text-align: center; color: var(--muted); font-size: 14px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);">
+            + 4 Pharos CS/AI Engineers &nbsp;&middot;&nbsp; Part-Time Contract Maintainer Model Keeps Burn Minimal
+          </p>
+        </div>
+      </section>
+
+      <!-- 13 SERVICES-FIRST ASK & CLOSING QRs -->
+      <section class="chapter dark cv-auto" id="ch-ask" data-label="13 / 13 · THE ASK & QRs">
+        <div class="wrap">
+          <div class="kicker">13 · Services Over Cash &amp; Next Steps</div>
+          <h2 class="claim-title">Zero Cash for Marketing &mdash; Help Us Unlock Hospital Trust</h2>
+
+          <div class="grid-2" style="align-items: start;">
+            <div>
+              <ol style="padding-left: 20px; display: flex; flex-direction: column; gap: 14px; font-size: 15.5px; line-height: 1.5; color: #E2E8F0;">
+                <li><strong style="color: var(--teal-mint);">Coaching &amp; Mentorship:</strong> Productization &amp; engineering rigor for clinic scale.</li>
+                <li><strong style="color: var(--teal-mint);">Pilot Sponsorship &amp; Intros:</strong> Warm introductions to 1–2 anchor Alexandria hospitals.</li>
+                <li><strong style="color: var(--teal-mint);">Legal Presence &amp; IP:</strong> Egyptian incorporation, B2B contracts &amp; data-privacy readiness.</li>
+                <li><strong style="color: var(--teal-mint);">Trust Certifications:</strong> Guidance toward GAHAR &amp; EDA hospital-procurement clearance.</li>
+                <li><strong style="color: var(--teal-mint);">Future Research:</strong> Accredited clinical validation pathways for future AI studies.</li>
+              </ol>
+
+              <div style="margin-top: 22px; background: var(--teal); border-radius: 12px; padding: 18px 20px;">
+                <div style="font-family: var(--font-head); font-weight: 800; font-size: 14.5px; color: var(--white);">
+                  CAN WE CONTINUE WITHOUT THIS FUNDING? &mdash; YES.
+                </div>
+                <p style="font-size: 13.5px; color: var(--teal-soft); margin-top: 6px;">
+                  Near-zero offline burn (0 Cloud Yr 1) + targeted non-dilutive grants (<strong>ASRT Student Grants &amp; TIEC StartIT</strong>).
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <div class="grid-2" style="gap: 18px;">
+                <div class="qr-card">
+                  <span class="pill pill-teal">Try Mobile</span>
+                  <img src="/pitch/qr_mobile_app.png" alt="Mobile prototype QR code" width="152" height="152" loading="lazy" decoding="async" />
+                  <div style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;">nephroguard-aicdss.vercel.app</div>
+                </div>
+                <div class="qr-card">
+                  <span class="pill pill-teal">Contact Team</span>
+                  <img src="/pitch/qr_contact.png" alt="Team links QR code" width="152" height="152" loading="lazy" decoding="async" />
+                  <div style="font-family: var(--font-head); font-size: 12px; font-weight: 700;">Linktree / Partner Hub</div>
+                </div>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px;">
+                <a class="hud-cta" href={GSLIDES_V9_URL} target="_blank" rel="noopener noreferrer">Open v9 Google Slides &#8599;</a>
+                <a class="hud-cta" href={PDF_V9_URL} download style="background: var(--admiral);">Download v9 PDF &#8595;</a>
+                <a class="hud-cta" href="/partner" style="background: transparent;">Partner Outreach &#8594;</a>
+              </div>
+            </div>
+          </div>
+
           <div class="partner-bar">
-            <img src="/pitch/partners_white.png" alt="ITIDA, TIEC, Creativa, The Venture X" />
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <a class="hud-link" href={GSLIDES_V8_URL} target="_blank" rel="noopener noreferrer" style="border:1px solid rgba(255,255,255,0.24);">Open v8 Google Slides &#8599;</a>
-              <a class="hud-cta" href="/pitch/NephroGuard_Pitch_Deck_v8_Creativa.pdf" download>Download Full v8 Deck (PDF) &#8595;</a>
-            </div>
+            <img src="/pitch/partners_white.png" alt="ITIDA, TIEC, Creativa, and Venture X logos" width="380" height="40" />
+            <span style="font-family: var(--font-head); font-size: 13px; font-weight: 700; color: var(--teal-mint);">
+              Thank You &middot; Ready for Q&amp;A &middot; Ahmed Nassar &amp; Abdelrahman Seif
+            </span>
           </div>
         </div>
       </section>
 
-      <!-- HIDDEN Q&A APPENDIX -->
-      <section class="appendix-section" id="appendix">
+      <!-- HIDDEN Q&A APPENDIX (H1 & H2) -->
+      <section class="chapter cv-auto" id="ch-appendix" data-label="H1–H2 · Q&A APPENDIX" style="background: var(--ice);">
         <div class="wrap">
-          <div class="kicker" style="color:var(--subtle);">Hidden Appendix &middot; Judge Q&amp;A Backup Only</div>
-          <h2 class="claim-title" style="font-size:26px; margin-bottom:24px;">Hospital Validation, References &amp; Financial Assumptions</h2>
+          <div class="kicker">Hidden Q&amp;A Backup (H1–H2)</div>
+          <h2 class="claim-title">Judge Diligence Appendix &mdash; Citations &amp; Full Cost Ledger</h2>
 
-          <details class="appendix-drawer">
-            <summary>Hidden H1 &mdash; Medical &amp; Commercial Hospital Validation</summary>
-            <div class="appendix-body grid-2">
-              <img src="/pitch/v8_validation_chart.png" alt="Clinical & Engineering Verification Snapshot" style="width:100%; border-radius:8px;" />
-              <div style="font-size:15px; color:var(--muted); line-height:1.65;">
-                <p><strong>Open-Source Research:</strong> MIT MIMIC-IV, KDIGO, DDInter, Firely FHIR R4 &amp; 12,404 Mendeley sessions.</p>
-                <p style="margin-top:12px;"><strong>Hospital Field Validation:</strong> Surveys &amp; demo validation approval at El-Mowasah University Hospital &amp; Students' Pediatric Hospital.</p>
-                <p style="margin-top:12px;"><strong>Commercial Discovery:</strong> Interviewed Saudi German Hospital; next step: 3&ndash;4 Alexandria/Cairo private clinic contracts toward Year-1 target (6 clinics).</p>
+          <details class="appendix-box">
+            <summary>H1 · Primary Academic, Regulatory &amp; Epidemiological Citations</summary>
+            <div class="appendix-body grid-2" style="gap: 18px; align-items: start; font-size: 14px; color: var(--muted);">
+              <div>
+                <p><strong>1. Paper vs. E-Rx Error Rate (35.7% vs. 2.5%, 14&times;):</strong> Saudi Pharm J 2014 &middot; NIH PMC4281619 (P &lt; 0.001)</p>
+                <p style="margin-top: 8px;"><strong>2. Egypt Dialysis Market (59K pts, 380 private/NGO, 17K private pts):</strong> Egypt MoH (April 2024) &middot; CAPMAS (1,830 hospitals) &middot; NIH PMC9337895</p>
+                <p style="margin-top: 8px;"><strong>3. Real-Time IDH ML Prediction (0.94 AUROC, 1 hr ahead):</strong> Lee H et al., CJASN 2021 &middot; MIT-LCP/mimic-code</p>
+                <p style="margin-top: 8px;"><strong>4. IDH Nadir90 Mortality (+56%, OR 1.56):</strong> Flythe JE et al., JASN 2015;26(3):724–734 (SBP &lt; 90 mmHg)</p>
+              </div>
+              <div>
+                <p><strong>5. Renal Dosing Bleeding (63% vs. 11%, ~6&times;) &amp; 91% ADEs:</strong> Milani RV (Mayo Clin Proc 2011) &middot; Hug BL (Kidney Int 2009)</p>
+                <p style="margin-top: 8px;"><strong>6. Deterministic Anemia Titration (32% &rarr; 100%):</strong> AnemiaCare HD &middot; Frontiers in Artificial Intelligence</p>
+                <p style="margin-top: 8px;"><strong>7. Deirb Negm (2018), Giza (Jan 2026) &amp; 13.9% CPI:</strong> Daily News Egypt 2018 &middot; Masrawy Jan 2026 &middot; CAPMAS 2026</p>
+                <p style="margin-top: 8px;"><strong>8. Codebase Standards &amp; Cohorts:</strong> Mendeley 12,404 HD &middot; DDInter &middot; TreeSHAP (shap) &middot; Firely HL7 FHIR R4</p>
               </div>
             </div>
           </details>
 
-          <details class="appendix-drawer">
-            <summary>Hidden H2 &mdash; Verified Primary References &amp; Clinical Evidence Ledger</summary>
-            <div class="appendix-body grid-2" style="align-items:start; font-size:14px; color:var(--muted); line-height:1.65;">
-              <div>
-                <p><strong>1. Paper vs. E-Rx Error Rate (35.7% vs 2.5%, 14&times;):</strong> Saudi Pharm J 2014 &middot; NIH PMC4281619 (P &lt; 0.001)</p>
-                <p style="margin-top:10px;"><strong>2. Egypt Dialysis Market (59K pts, 380 private, 17K private pts):</strong> Egypt Ministry of Health (April 2024) &middot; NIH PMC9337895</p>
-                <p style="margin-top:10px;"><strong>3. Real-Time IDH ML Prediction (0.94 AUROC, 1 hr ahead):</strong> Lee H et al., CJASN 2021</p>
-                <p style="margin-top:10px;"><strong>4. IDH Nadir90 Mortality Risk (+56%, OR 1.56):</strong> Flythe JE et al., JASN 2015;26(3):724&ndash;734</p>
-              </div>
-              <div>
-                <p><strong>5. Renal Dosing Bleeding (63% vs 11%, ~6&times;) &amp; 91% ADEs:</strong> Milani RV (Mayo Clin Proc 2011) &middot; Hug BL (Kidney Int 2009)</p>
-                <p style="margin-top:10px;"><strong>6. Deterministic Anemia Titration (32% &rarr; 100% adherence):</strong> AnemiaCare HD &middot; Frontiers in Artificial Intelligence</p>
-                <p style="margin-top:10px;"><strong>7. Hospitals, CPI (13.9%) &amp; Paper-Log Inquiries:</strong> CAPMAS 2024&ndash;2026 &middot; Deirb Negm (2018) &amp; 6th Oct (2026)</p>
-                <p style="margin-top:10px;"><strong>8. Open-Source Datasets &amp; Standards:</strong> MIT-LCP/mimic-code &middot; Mendeley 12,404 HD &middot; TreeSHAP &middot; FHIR R4</p>
-              </div>
-            </div>
-          </details>
-
-          <details class="appendix-drawer">
-            <summary>Hidden H3 &mdash; SWOT Matrix, Cloud Cost Assumptions &amp; Downside (-50%) Sensitivity</summary>
-            <div class="appendix-body grid-2" style="align-items:stretch; gap:24px;">
-              <div style="border-top:4px solid var(--teal); padding-top:12px;"><strong>STRENGTHS:</strong> Ultra-low offline burn (0 cloud Yr 1); verified open-source AI &amp; FHIR R4; contracted hospital validation &amp; 2 PT contract HR.</div>
-              <div style="border-top:4px solid var(--amber); padding-top:12px;"><strong>WEAKNESSES:</strong> Trust hurdle at first 1&ndash;2 anchor hospitals; Machine RS-232 &amp; Cloud CDSS still [FP]; Nurse :5050 LAN wiring in 8&ndash;10 wk MVP.</div>
-              <div style="border-top:4px solid var(--admiral); padding-top:12px;"><strong>OPPORTUNITIES:</strong> 380 private/NGO + 397 MoHP public units; value-based ARPU step-up (120&rarr;180 EGP); Free 3-mo maint &amp; 0-CapEx SaaS wedge.</div>
-              <div style="border-top:4px solid var(--red); padding-top:12px;"><strong>THREATS &amp; DOWNSIDE (-50%):</strong> Clinic inertia to free paper &middot; 13.9% CPI; SaaS PDPC Law 151/2020 &amp; EDA CapEx; -50% Downside (3&rarr;10&rarr;22): BE Mo 16, +980K Yr 3.</div>
+          <details class="appendix-box">
+            <summary>H2 · SWOT Matrix &amp; −50% Downside Stress Test (BE Mo 16, +980K Yr 3)</summary>
+            <div class="appendix-body grid-4" style="font-size: 13.5px; color: var(--muted);">
+              <div style="border-top: 4px solid var(--teal); padding-top: 10px;"><strong>STRENGTHS:</strong> 0 cloud Yr 1; open-source AI; contracted validation; 2 PT HR.</div>
+              <div style="border-top: 4px solid var(--amber); padding-top: 10px;"><strong>WEAKNESSES:</strong> Trust at 1–2 hospitals; RS-232/Cloud ML [FP]; 8–10 wk LAN wiring.</div>
+              <div style="border-top: 4px solid var(--admiral); padding-top: 10px;"><strong>OPPORTUNITIES:</strong> 380 private + 397 MoHP; 120&rarr;180 ARPU; Free 3-mo &amp; 0-CapEx.</div>
+              <div style="border-top: 4px solid var(--red); padding-top: 10px;"><strong>−50% DOWNSIDE:</strong> 3 &rarr; 10 &rarr; 22 clinics survives without raising extra rounds (BE Mo 16, +980K Yr 3).</div>
             </div>
           </details>
         </div>
       </section>
     </main>
 
-    <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-    <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-    <script is:inline>
-      (function () {
-        const chapters = Array.from(document.querySelectorAll('.chapter'));
-        const dots = Array.from(document.querySelectorAll('.rail-dot'));
-        const hudChapter = document.getElementById('hudChapter');
-        const hudProgress = document.getElementById('hudProgress');
-        function updateScrollHud() {
-          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-          const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
-          if (hudProgress) hudProgress.style.width = pct + '%';
-          let activeIdx = 0;
-          const mid = window.innerHeight * 0.4;
-          chapters.forEach((sec, idx) => { if (sec.getBoundingClientRect().top <= mid) activeIdx = idx; });
-          dots.forEach((d, i) => d.classList.toggle('active', i === activeIdx));
-          if (hudChapter && chapters[activeIdx]) hudChapter.textContent = chapters[activeIdx].dataset.label || '';
+    <script>
+      import gsap from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+      gsap.registerPlugin(ScrollTrigger);
+
+      // 1. Zero-reflow GPU Progress Bar (rAF-throttled) + IntersectionObserver Chapter HUD
+      const hudProgress = document.getElementById('hudProgress');
+      const hudChapter = document.getElementById('hudChapter');
+      const sections = Array.from(document.querySelectorAll('main > section[data-label]'));
+      const railDots = Array.from(document.querySelectorAll('#chapterRail .rail-dot'));
+
+      let maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      window.addEventListener('resize', () => {
+        maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      }, { passive: true });
+
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const frac = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+          if (hudProgress) hudProgress.style.transform = `scaleX(${frac.toFixed(4)})`;
+          ticking = false;
+        });
+      }, { passive: true });
+
+      const chObs = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const idx = sections.indexOf(entry.target);
+            if (idx >= 0) {
+              const lbl = entry.target.getAttribute('data-label') || '';
+              if (hudChapter) hudChapter.textContent = lbl;
+              railDots.forEach((d, di) => d.classList.toggle('active', di === idx));
+            }
+          }
         }
-        window.addEventListener('scroll', updateScrollHud, { passive: true });
-        updateScrollHud();
-        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!prefersReduced && window.gsap && window.ScrollTrigger) {
-          gsap.registerPlugin(ScrollTrigger);
-          document.querySelectorAll('.reveal').forEach((el) => {
-            gsap.from(el, { y: 22, opacity: 0, duration: 0.6, ease: 'power2.out', clearProps: 'transform,opacity',
-              scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
-          });
+      }, { rootMargin: '-40% 0px -45% 0px' });
+      sections.forEach((s) => chObs.observe(s));
+
+      // 2. Desktop-only GSAP Scrollytelling (Zero Mobile ScrollTrigger Forced Reflow)
+      const mm = gsap.matchMedia();
+      mm.add('(min-width: 701px) and (prefers-reduced-motion: no-preference)', () => {
+        gsap.to('#heroParallax', {
+          y: -26,
+          ease: 'none',
+          scrollTrigger: { trigger: '#ch-cover', start: 'top top', end: 'bottom top', scrub: 0.6 },
+        });
+        gsap.from('#ch-problem .anim-card', {
+          y: 26, opacity: 0, duration: 0.65, stagger: 0.14, ease: 'power2.out',
+          scrollTrigger: { trigger: '#ch-problem', start: 'top 76%', once: true },
+        });
+        gsap.from('#ch-roadmap .rail-step', {
+          y: 24, opacity: 0, duration: 0.55, stagger: 0.1, ease: 'power2.out',
+          scrollTrigger: { trigger: '#ch-roadmap', start: 'top 78%', once: true },
+        });
+      });
+
+      // 3. Interactive 4-Hour Shift Clock Toggle
+      const shiftTrack = document.getElementById('shiftClockTrack');
+      const btnPaper = document.getElementById('btnPaperShift');
+      const btnNg = document.getElementById('btnNgShift');
+      const ecgPath = document.getElementById('ecgWavePath');
+      function renderShift(mode) {
+        const isNg = mode === 'ng';
+        btnPaper?.classList.toggle('active', !isNg);
+        btnNg?.classList.toggle('active', isNg);
+        btnPaper?.setAttribute('aria-pressed', String(!isNg));
+        btnNg?.setAttribute('aria-pressed', String(isNg));
+        if (ecgPath) {
+          ecgPath.setAttribute('d', isNg
+            ? 'M0 28 L180 28 L200 18 L220 38 L240 28 L440 28 L460 18 L480 38 L500 28 L720 28 L740 18 L760 38 L780 28 L1120 28'
+            : 'M0 28 L180 28 L205 10 L225 46 L245 28 L420 28 L440 48 L465 8 L490 28 L720 28 L740 12 L762 44 L782 28 L1120 28'
+          );
+          ecgPath.setAttribute('stroke', isNg ? '#86EEE0' : '#DC2626');
         }
-      })();
+        if (!shiftTrack) return;
+        shiftTrack.innerHTML = isNg ? `
+          <div class="clock-step"><div style="font-family:var(--font-mono);font-size:12px;color:#86EEE0;">00:00 · START</div><div style="font-weight:700;margin-top:4px;">Zero-Paper Intake</div><div style="font-size:13px;color:#CBD5E1;margin-top:4px;">Safe dosing limits &amp; isolation badge verified locally—no Wi-Fi needed.</div></div>
+          <div class="clock-step alert-teal"><div style="font-family:var(--font-mono);font-size:12px;color:#86EEE0;">01:40 · EARLY WARNING</div><div style="font-weight:700;margin-top:4px;color:#86EEE0;">1-Hour Early Alert</div><div style="font-size:13px;color:#E8F6F4;margin-top:4px;">Pressure-drop risk flagged 60m early; 1-tap order sent to bedside nurse.</div></div>
+          <div class="clock-step alert-teal"><div style="font-family:var(--font-mono);font-size:12px;color:#86EEE0;">02:40 · PREVENTED</div><div style="font-weight:700;margin-top:4px;">Steady Fluid Curve</div><div style="font-size:13px;color:#E8F6F4;margin-top:4px;">Nurse adjusts rate in seconds; clotted circuit &amp; ER stay avoided.</div></div>
+          <div class="clock-step"><div style="font-family:var(--font-mono);font-size:12px;color:#86EEE0;">04:00 · OUTCOME</div><div style="font-weight:700;margin-top:4px;">Safe Shift + Clean Record</div><div style="font-size:13px;color:#CBD5E1;margin-top:4px;">Patient &amp; clinic hold complete history; ~80K EGP/pt bleed plugged.</div></div>
+        ` : `
+          <div class="clock-step"><div style="font-family:var(--font-mono);font-size:12px;color:#94A3B8;">00:00 · START</div><div style="font-weight:700;margin-top:4px;">Handwritten Intake</div><div style="font-size:13px;color:#CBD5E1;margin-top:4px;">Prior labs arrive via WhatsApp photo; target weight estimated.</div></div>
+          <div class="clock-step"><div style="font-family:var(--font-mono);font-size:12px;color:#94A3B8;">01:40 · DRIFT</div><div style="font-weight:700;margin-top:4px;">Silent Pressure Drop</div><div style="font-size:13px;color:#CBD5E1;margin-top:4px;">Fluid curve diverges unnoticed while nurse charts 6 other beds.</div></div>
+          <div class="clock-step alert-red"><div style="font-family:var(--font-mono);font-size:12px;color:#FCA5A5;">02:40 · CRISIS</div><div style="font-weight:700;margin-top:4px;color:#FCA5A5;">Sudden BP Collapse</div><div style="font-size:13px;color:#FECACA;margin-top:4px;">Emergency halt, clotted circuit wasted, potential ER transfer.</div></div>
+          <div class="clock-step"><div style="font-family:var(--font-mono);font-size:12px;color:#94A3B8;">04:00 · COST</div><div style="font-weight:700;margin-top:4px;">~80K EGP Annual Bleed</div><div style="font-size:13px;color:#CBD5E1;margin-top:4px;">Patient leaves uninformed; clinic absorbs wasted filter &amp; risk.</div></div>
+        `;
+      }
+      btnPaper?.addEventListener('click', () => renderShift('paper'));
+      btnNg?.addEventListener('click', () => renderShift('ng'));
+
+      // 4. Open-Source Proof Drawers & Cost Ledger Drawers
+      document.querySelectorAll('.drawer-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-drawer');
+          const el = targetId ? document.getElementById(targetId) : null;
+          el?.classList.toggle('open');
+        });
+      });
+
+      // 5. Interactive Dialysis Bay Hotspots
+      const bayData = {
+        md: {
+          pill: '01 · Clinical Buyer (8–20 Chairs)',
+          head: 'Medical Director · Shift Blind Spots',
+          body: 'Supervises 25–40 dialysis beds across hectic shifts—exposed to missed vital crashes, unadjusted kidney prescriptions, and malpractice liability.',
+          proof: 'Beachhead Focus: Alexandria (8–20 chairs · 25–60 active chronic patients per unit)',
+        },
+        nurse: {
+          pill: '02 · Daily User & Gatekeeper',
+          head: 'Bedside Nurse · 25–45m Paper Overload',
+          body: 'Rewrites repetitive vital columns across loose bed flowsheets and logbooks at 1:6 ratios, creating a 14× higher paper error risk (PMC4281619).',
+          proof: 'Zero-Internet LAN sync eliminates double-entry without needing ward Wi-Fi.',
+        },
+        cfo: {
+          pill: '03 · Economic Buyer',
+          head: 'Clinic Owner · 685 EGP Margin Squeeze',
+          body: 'Fixed 685 EGP session reimbursements collide with +13.9% CAPMAS supply inflation, clotted filters, and wasted anemia doses.',
+          proof: 'Typical Yr-1 fee takes ~3.1% of clinic addressable waste to break even.',
+        },
+      };
+      document.querySelectorAll('[data-bay]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const k = el.getAttribute('data-bay');
+          if (!k || !bayData[k]) return;
+          document.querySelectorAll('[data-bay]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-bay') === k));
+          const d = bayData[k];
+          document.getElementById('bayPill').textContent = d.pill;
+          document.getElementById('bayHead').textContent = d.head;
+          document.getElementById('bayBody').textContent = d.body;
+          document.getElementById('bayProof').textContent = d.proof;
+        });
+      });
+
+      // 6. Interactive 3-Stage Egypt Market Map Switcher
+      const mktData = {
+        som: { badge: 'YEAR-3 TARGET BEACHHEAD', big: '2.90M EGP / yr Core SOM', desc: 'Capturing 45 private & NGO clinics (~2,013 patients × 120 EGP/mo × 12) in Core SaaS alone—before 47K setup licenses and Cloud Risk AI upsells.' },
+        sam: { badge: 'SERVICEABLE MARKET (PRIVATE & NGO)', big: '24.48M EGP / yr SAM', desc: '17,000 chronic patients across 380 private & NGO centers (~45 patients/unit avg) × 120 EGP/mo × 12 per Egypt MoH April 2024 figures.' },
+        tam: { badge: 'NATIONAL & POST-380 HORIZON', big: '84.96M EGP / yr TAM', desc: '59,000 Egyptian dialysis patients nationwide—expanding after private clinics into ~397 MoHP public units, Cloud Risk AI ARPU, and GCC/MENA.' },
+      };
+      document.querySelectorAll('[data-mkt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-mkt');
+          if (!k || !mktData[k]) return;
+          document.querySelectorAll('[data-mkt]').forEach((b) => b.classList.toggle('active', b === btn));
+          document.getElementById('mktBadge').textContent = mktData[k].badge;
+          document.getElementById('mktBig').textContent = mktData[k].big;
+          document.getElementById('mktDesc').textContent = mktData[k].desc;
+        });
+      });
+
+      // 7. Honest LIVE vs. FP Competitive Filter
+      const btnFp = document.getElementById('btnToggleFp');
+      let fpHidden = false;
+      btnFp?.addEventListener('click', () => {
+        fpHidden = !fpHidden;
+        btnFp.setAttribute('aria-pressed', String(fpHidden));
+        btnFp.classList.toggle('active', fpHidden);
+        btnFp.textContent = fpHidden ? 'Showing Live/Proto Only (Show All)' : 'Show Live / Proto Only (Hide FP)';
+        document.querySelectorAll('#cmpTable tr.fp-row').forEach((r) => r.classList.toggle('is-fp-hidden', fpHidden));
+      });
+
+      // 8. Interactive Clinic Value Simulator Slider
+      const ptSlider = document.getElementById('ptSlider');
+      ptSlider?.addEventListener('input', () => {
+        const pts = Number(ptSlider.value || 45);
+        const yr1Fee = 47000 + pts * 120 * 12;
+        const waste = pts * 80000;
+        const pct = ((yr1Fee / waste) * 100).toFixed(1);
+        document.getElementById('ptCountOut').textContent = String(pts);
+        document.getElementById('yr1RevOut').textContent = yr1Fee.toLocaleString('en-US') + ' EGP';
+        document.getElementById('wasteOut').textContent = '~' + (waste / 1000000).toFixed(2) + 'M EGP/yr';
+        document.getElementById('ratioOut').textContent = pct + '%';
+      });
+
+      // 9. De-Cluttered Odometer Financial Switcher & -50% Downside Toggle
+      const finBase = {
+        y1: { cost: '432,000 EGP', costNote: '0 Cloud · 2 PT Contract Maintainers (180K) · LAN · Demo/3-Mo Maint', prof: '+61,000 EGP', revNote: 'Revenue 493,000 EGP · Reinvested into contracts', roi: '+14% ROI', status: 'Break-Even: 6 Clinics (Month 11)', cw: '18%', pw: '4%' },
+        y2: { cost: '986,000 EGP', costNote: 'Cloud 1,800 EGP/unit/mo (281K) · 4 Contract HR · Marketing · Maint', prof: '+724,000 EGP', revNote: 'Revenue 1.71M EGP · Value price steps to 150 EGP/pt', roi: '+73% ROI', status: '20 Active Clinics · Online Risk AI Unlocked', cw: '41%', pw: '30%' },
+        y3: { cost: '1.99M EGP', costNote: 'Cloud 1,600 EGP/unit/mo (634K) · 6 Maintainers · PDPC/EDA', prof: '+2.40M EGP', revNote: 'Revenue 4.38M EGP · 3-Yr Cumulative Net: 3.18M EGP', roi: '+120% ROI', status: '45 Clinics · Net Profit Overtakes Total Cost', cw: '83%', pw: '100%' },
+      };
+      const finDown = {
+        y1: { cost: '395,000 EGP', costNote: 'Downside (-50%: 3 Clinics) · Slow hospital ramp', prof: '-102,000 EGP', revNote: 'Covered by low offline burn + ASRT grants', roi: '-26% (Yr 1)', status: 'Break-Even shifts cleanly to Month 16', cw: '25%', pw: '2%' },
+        y2: { cost: '680,000 EGP', costNote: 'Downside (-50%: 10 Clinics) · Variable cloud scales down', prof: '+190,000 EGP', revNote: 'Cumulative break-even passed in Month 16', roi: '+28% ROI', status: '10 Active Clinics · Self-funded', cw: '45%', pw: '16%' },
+        y3: { cost: '1.12M EGP', costNote: 'Downside (-50%: 22 Clinics) · Contract HR flexed to demand', prof: '+980,000 EGP', revNote: 'Survives without emergency bridge rounds', roi: '+88% ROI', status: '22 Clinics · +980K Yr-3 Net Profit', cw: '70%', pw: '61%' },
+      };
+      let activeFin = 'y1';
+      let isDownside = false;
+      function updateFinStage() {
+        const src = (isDownside ? finDown : finBase)[activeFin];
+        document.getElementById('odoCost').textContent = src.cost;
+        document.getElementById('odoCostNote').textContent = src.costNote;
+        document.getElementById('odoProfit').textContent = src.prof;
+        document.getElementById('odoRevNote').textContent = src.revNote;
+        document.getElementById('odoRoi').textContent = src.roi;
+        document.getElementById('odoStatus').textContent = src.status;
+        document.getElementById('barCost').style.width = src.cw;
+        document.getElementById('barProfit').style.width = src.pw;
+      }
+      document.querySelectorAll('[data-fin]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFin = btn.getAttribute('data-fin') || 'y1';
+          document.querySelectorAll('[data-fin]').forEach((b) => b.classList.toggle('active', b === btn));
+          updateFinStage();
+        });
+      });
+      const btnDown = document.getElementById('btnDownside');
+      btnDown?.addEventListener('click', () => {
+        isDownside = !isDownside;
+        btnDown.setAttribute('aria-pressed', String(isDownside));
+        btnDown.classList.toggle('active', isDownside);
+        updateFinStage();
+      });
     </script>
   </body>
 </html>
