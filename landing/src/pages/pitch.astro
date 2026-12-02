@@ -1,7 +1,6 @@
 ---
 // NephroGuard Interactive Scrollytelling Pitch Page (/pitch)
-// Synced 1:1 with Creativa Alexandria v8 Pitch Deck (13 Main Chapters + Closing + Hidden H1-H3)
-// Features: 1.5x 30s Guided Tutorial & Open-Source AI Film, Clinical Impact Slide, April 2024 MoH Sizing, Phased Costs & ROI
+// Features the offline dialysis workflow, clinical impact, market, roadmap, financials, and funding ask.
 const GSLIDES_V8_URL = "https://docs.google.com/presentation/d/1PK0-T5uc-N1fzKIBERybeWZsJq4h9tZRGKuSlO2pHR0/edit";
 ---
 <!doctype html>
@@ -9,10 +8,10 @@ const GSLIDES_V8_URL = "https://docs.google.com/presentation/d/1PK0-T5uc-N1fzKIB
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>NephroGuard — Interactive 5-Minute Pitch Story (v8)</title>
+    <title>NephroGuard — Interactive Pitch Story</title>
     <meta
       name="description"
-      content="NephroGuard Creativa Alexandria v8 pitch story: 1.5x Guided Tutorial & Open-Source AI film, peer-reviewed IDH clinical impact, April 2024 Egypt MoH sizing, and phased costs & ROI."
+      content="NephroGuard pitch story: offline dialysis workflows, research-based clinical decision support, clinical impact, market opportunity, and launch plan."
     />
     <meta name="theme-color" content="#0B2545" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -140,6 +139,11 @@ const GSLIDES_V8_URL = "https://docs.google.com/presentation/d/1PK0-T5uc-N1fzKIB
 
       .ask-row { display: flex; align-items: center; gap: 20px; padding: 18px 0; border-bottom: 1.5px solid var(--border); flex-wrap: wrap; }
       .ask-row:last-of-type { border-bottom: none; }
+      .ask-donut { width: min(380px, 100%); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; position: relative; background: conic-gradient(var(--navy) 0 50%, var(--teal) 50% 80%, var(--red) 80% 100%); }
+      .ask-donut::before { content: ""; position: absolute; inset: 24%; border-radius: 50%; background: var(--canvas); }
+      .ask-donut-center { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: var(--font-head); text-align: center; }
+      .ask-donut-center strong { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1; }
+      .ask-donut-center span { color: var(--teal); font-size: clamp(1rem, 2.5vw, 1.5rem); font-weight: 800; }
 
       .closing-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 36px; align-items: center; }
       .qr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
@@ -173,8 +177,8 @@ const GSLIDES_V8_URL = "https://docs.google.com/presentation/d/1PK0-T5uc-N1fzKIB
         <div class="hud-chapter" id="hudChapter">01 / 13 &middot; COVER</div>
         <div class="hud-actions">
           <a class="hud-link" href="#ch-prototype">30s (1.5&times;) Demo</a>
-          <a class="hud-link" href={GSLIDES_V8_URL} target="_blank" rel="noopener noreferrer">v8 Google Slides &#8599;</a>
-          <a class="hud-cta" href="/pitch/NephroGuard_Pitch_Deck_v8_Creativa.pdf" download>v8 PDF &#8595;</a>
+          <a class="hud-link" href={GSLIDES_V8_URL} target="_blank" rel="noopener noreferrer">Earlier v8 Slides &#8599;</a>
+          <a class="hud-cta" href="/pitch/NephroGuard_Pitch_Deck_v8_Creativa.pdf" download>Earlier v8 PDF &#8595;</a>
         </div>
       </div>
     </header>
@@ -217,7 +221,7 @@ const GSLIDES_V8_URL = "https://docs.google.com/presentation/d/1PK0-T5uc-N1fzKIB
           </div>
           <div class="partner-bar">
             <img src="/pitch/partners_white.png" alt="ITIDA, TIEC, Creativa, The Venture X" />
-            <span style="font-family: var(--font-mono); font-size: 12px; color: #94A3B8;">SCROLL TO ADVANCE &middot; V8 DECK</span>
+            <span style="font-family: var(--font-mono); font-size: 12px; color: #94A3B8;">SCROLL TO ADVANCE &middot; PITCH STORY</span>
           </div>
         </div>
       </section>
@@ -318,6 +322,9 @@ const GSLIDES_V8_URL = "https://docs.google.com/presentation/d/1PK0-T5uc-N1fzKIB
               </p>
             </div>
           </div>
+          <div class="reveal" style="margin-top:20px; background:var(--ice); border-radius:10px; padding:14px 20px; text-align:center; font-family:var(--font-head); font-size:14px; font-weight:700; color:var(--navy);">
+            Clinic privacy by design: patient records stay on the clinic LAN; internet access is not required.
+          </div>
           <div class="reveal" style="margin-top:32px; background:var(--teal-soft); border-radius:10px; padding:15px 20px; text-align:center; font-family:var(--font-head); font-size:13.5px; font-weight:700; color:var(--teal);">
             Built on Verified Open-Source Foundations: MIT-LCP/mimic-code &middot; TreeSHAP (shap) &middot; KDIGO / DDInter &middot; Firely HL7 FHIR R4 &middot; Mendeley 12,404 HD Cohort
           </div>
@@ -328,12 +335,12 @@ const GSLIDES_V8_URL = "https://docs.google.com/presentation/d/1PK0-T5uc-N1fzKIB
       <section class="chapter" id="ch-segment" data-label="06 / 13 · SEGMENT & VALIDATION">
         <div class="wrap">
           <div class="kicker">Target Segment, Validation &amp; Go-to-Market</div>
-          <h2 class="claim-title">Year-1 Target: 6 Alexandria Clinics &mdash; Hospital Validated</h2>
+          <h2 class="claim-title">Year-1 Target: 6 Alexandria Clinics &mdash; Around 270 Patients</h2>
           <div class="grid-2">
             <div class="reveal">
-              <div class="seg-row"><div class="seg-num" style="color:var(--navy);">01</div><div><h3 style="font-family:var(--font-head); font-size:18px;">TARGET &middot; 6 Clinics (Year 1)</h3><p style="color:var(--muted); font-size:16px; font-weight:700; margin-top:4px;">8&ndash;20 chairs &middot; 685 EGP tariff &middot; 13.9% CPI</p></div></div>
-              <div class="seg-row"><div class="seg-num">02</div><div><h3 style="font-family:var(--font-head); font-size:18px; color:var(--teal);">VALIDATION &middot; Real Hospital Contracts</h3><p style="color:var(--muted); font-size:16px; font-weight:700; margin-top:4px;">El-Mowasah Univ. &amp; Students' Pediatric &middot; Saudi German interview</p></div></div>
-              <div class="seg-row"><div class="seg-num" style="background:var(--ice);">03</div><div><h3 style="font-family:var(--font-head); font-size:18px; color:var(--teal);">GTM &middot; Demos + Free 3-Mo Maintenance</h3><p style="color:var(--muted); font-size:16px; font-weight:700; margin-top:4px;">10&ndash;15 owner demos &middot; Contracted clinical impact &middot; 0-CapEx option</p></div></div>
+              <div class="seg-row"><div class="seg-num" style="color:var(--navy);">01</div><div><h3 style="font-family:var(--font-head); font-size:18px;">TARGET &middot; 6 Private/NGO Units</h3><p style="color:var(--muted); font-size:16px; font-weight:700; margin-top:4px;">Around 270 patients &middot; 8&ndash;20 chairs per clinic</p></div></div>
+              <div class="seg-row"><div class="seg-num">02</div><div><h3 style="font-family:var(--font-head); font-size:18px; color:var(--teal);">VALIDATION &middot; Demo Approval at 2 Hospitals</h3><p style="color:var(--muted); font-size:16px; font-weight:700; margin-top:4px;">El-Mowasah University &amp; Students' Pediatric Hospital</p></div></div>
+              <div class="seg-row"><div class="seg-num" style="background:var(--ice);">03</div><div><h3 style="font-family:var(--font-head); font-size:18px; color:var(--teal);">GTM &middot; Clinic Demos + Free 3-Mo Maintenance</h3><p style="color:var(--muted); font-size:16px; font-weight:700; margin-top:4px;">10&ndash;15 owner demos &middot; Saudi German discovery interview &middot; 0-CapEx option</p></div></div>
             </div>
             <div class="reveal" style="text-align:center;">
               <img src="/pitch/egypt_map.png" alt="Egypt Geographic Rollout Map" style="width:100%; max-height:380px; object-fit:contain;" />
@@ -433,7 +440,7 @@ const GSLIDES_V8_URL = "https://docs.google.com/presentation/d/1PK0-T5uc-N1fzKIB
             <div style="font-family:var(--font-head); font-size:15px; font-weight:700;">Prototype &rarr; MVP Scope: Nurse :5050 LAN Sync &middot; Staff PIN Auth &middot; 14-Digit NID &middot; 1-Click Installer</div>
           </div>
           <div class="grid-3">
-            <div class="reveal"><div style="font-family:var(--font-head); font-size:13px; font-weight:700; color:var(--teal);">YEAR 1 &middot; 6 CLINICS</div><div class="phase-dot" style="background:var(--teal);">1</div><span class="pill pill-teal">Pre-Grad Offline MVP</span><div style="margin-top:20px; display:flex; flex-direction:column; gap:14px;"><div class="phase-item"><span class="phase-bullet" style="background:var(--teal);"></span>1. Contracted Hospital Validation</div><div class="phase-item"><span class="phase-bullet" style="background:var(--teal);"></span>2. 6 Paying Clinics (Break-Even)</div><div class="phase-item"><span class="phase-bullet" style="background:var(--teal);"></span>3. Business Plan Student Grants</div></div></div>
+            <div class="reveal"><div style="font-family:var(--font-head); font-size:13px; font-weight:700; color:var(--teal);">YEAR 1 &middot; 6 CLINICS</div><div class="phase-dot" style="background:var(--teal);">1</div><span class="pill pill-teal">Pre-Grad Offline MVP</span><div style="margin-top:20px; display:flex; flex-direction:column; gap:14px;"><div class="phase-item"><span class="phase-bullet" style="background:var(--teal);"></span>1. Two hospital demo approvals</div><div class="phase-item"><span class="phase-bullet" style="background:var(--teal);"></span>2. Reach 6 clinic target</div><div class="phase-item"><span class="phase-bullet" style="background:var(--teal);"></span>3. Business Plan Student Grants</div></div></div>
             <div class="col-divider reveal"><div style="font-family:var(--font-head); font-size:13px; font-weight:700; color:var(--admiral);">YEAR 2 &middot; 20 CLINICS</div><div class="phase-dot" style="background:var(--admiral);">2</div><span class="pill pill-ice">Cloud SaaS &amp; CDSS [FP]</span><div style="margin-top:20px; display:flex; flex-direction:column; gap:14px;"><div class="phase-item"><span class="phase-bullet" style="background:var(--admiral);"></span>4. Dialysis Machine Integration</div><div class="phase-item"><span class="phase-bullet" style="background:var(--admiral);"></span>5. Cloud CDSS &amp; Risk Alerts [FP]</div><div class="phase-item"><span class="phase-bullet" style="background:var(--admiral);"></span>6. First Class-A Clinic Network</div></div></div>
             <div class="col-divider reveal"><div style="font-family:var(--font-head); font-size:13px; font-weight:700; color:var(--navy);">YEAR 3 &middot; 45 CLINICS</div><div class="phase-dot" style="background:var(--navy);">3</div><span class="pill pill-ice">National Scale &amp; Exit</span><div style="margin-top:20px; display:flex; flex-direction:column; gap:14px;"><div class="phase-item"><span class="phase-bullet" style="background:var(--navy);"></span>7. B2G MoHP (~397 Public Units)</div><div class="phase-item"><span class="phase-bullet" style="background:var(--navy);"></span>8. Insurers &amp; GCC / MENA Track</div><div class="phase-item"><span class="phase-bullet" style="background:var(--navy);"></span>9. Exit Strategy Ready &middot; MedGemma</div></div></div>
           </div>
@@ -454,7 +461,7 @@ const GSLIDES_V8_URL = "https://docs.google.com/presentation/d/1PK0-T5uc-N1fzKIB
           </div>
 
           <div class="fin-layout reveal">
-            <div><img src="/pitch/v8_financial_bars.png" alt="3-Year Revenue, Phase Costs, Net Profit, and ROI Bar Chart" style="width:100%; display:block;" /></div>
+            <div><img src="/pitch/v8_financial_bars.png" alt="Projected revenue: 493,000 EGP in Year 1, 1.71 million EGP in Year 2, and 4.38 million EGP in Year 3, with phase costs, net profit, and ROI." style="width:100%; display:block;" /></div>
             <div class="col-divider">
               <div style="font-family:var(--font-head); font-size:13px; font-weight:700; color:var(--teal); margin-bottom:16px;">PHASED COSTS, CLOUD &amp; VALUE PRICING</div>
               <div class="stage-budget">
@@ -475,7 +482,7 @@ const GSLIDES_V8_URL = "https://docs.google.com/presentation/d/1PK0-T5uc-N1fzKIB
             </div>
           </div>
           <div class="reveal" style="margin-top:24px; background:var(--navy); color:var(--teal-mint); border-radius:10px; padding:14px 18px; text-align:center; font-family:var(--font-head); font-size:13px; font-weight:700;">
-            EDGE: Low offline burn &middot; Contracted hospital validation &middot; Profit &rarr; marketing &nbsp;|&nbsp; CHALLENGE: Trust (1&ndash;2 hospitals) &rarr; Free 3-Mo Maint
+            EDGE: Low offline burn &middot; Demo approval at two hospitals &middot; Profit &rarr; marketing &nbsp;|&nbsp; CHALLENGE: Trust (1&ndash;2 hospitals) &rarr; Free 3-Mo Maint
           </div>
         </div>
       </section>
@@ -495,7 +502,6 @@ const GSLIDES_V8_URL = "https://docs.google.com/presentation/d/1PK0-T5uc-N1fzKIB
             <div class="team-member"><img src="/pitch/team_shaza_hany.png" alt="Shaza Hany" /><div style="font-family:var(--font-head); font-weight:700; font-size:16px;">Shaza Hany</div><div style="font-family:var(--font-head); font-weight:700; font-size:13px; color:var(--teal); margin-top:4px;">AI Engineer</div><div style="font-size:12.5px; color:var(--muted); margin-top:4px;">IDH risk &amp; bedside workflows</div></div>
             <div class="team-member"><img src="/pitch/team_aya_anwer.png" alt="Aya Anwer" /><div style="font-family:var(--font-head); font-weight:700; font-size:16px;">Aya Anwer</div><div style="font-family:var(--font-head); font-weight:700; font-size:13px; color:var(--teal); margin-top:4px;">Data &amp; Medical ETL</div><div style="font-size:12.5px; color:var(--muted); margin-top:4px;">NID &amp; clinical catalogs</div></div>
           </div>
-          <div style="border-top:1.5px solid var(--border); margin-top:32px; padding-top:16px; text-align:center; color:var(--muted); font-size:14px;">+ 4 Pharos CS/AI Engineers (Youssef Anwar &middot; Ahmed Reda &middot; Mohamed Adel &middot; Ziad Karam) &nbsp;&middot;&nbsp; Contract-Based Part-Time Maintainer Model</div>
         </div>
       </section>
 
@@ -505,11 +511,15 @@ const GSLIDES_V8_URL = "https://docs.google.com/presentation/d/1PK0-T5uc-N1fzKIB
           <div class="kicker">The Ask</div>
           <h2 class="claim-title">Raising 48,000 EGP to Launch Year-1 Clinic Deployments</h2>
           <div class="grid-2">
-            <div class="reveal" style="text-align:center;"><img src="/pitch/ask_donut_chart.png" alt="48,000 EGP Use of Funds Donut Chart" style="max-width:380px; width:100%; margin:0 auto; display:block;" /></div>
+            <div class="reveal" style="text-align:center;">
+              <div class="ask-donut" role="img" aria-label="Use of the 48,000 EGP funding ask: 50 percent for LAN hardware and hospital validation, 30 percent for marketing, demos and go-to-market, and 20 percent for mobile sync hardening and quality assurance.">
+                <div class="ask-donut-center"><strong>48,000</strong><span>EGP ASK</span></div>
+              </div>
+            </div>
             <div class="reveal">
-              <div class="ask-row"><span class="pill" style="background:var(--navy); color:#FFF; min-width:170px; text-align:center; padding:9px 14px; font-size:12.5px;">50% &middot; 24,000 EGP</span><div style="font-family:var(--font-head); font-size:17.5px; font-weight:700;">LAN Hardware &amp; Contracted Hospital Validation</div></div>
-              <div class="ask-row"><span class="pill" style="background:var(--teal); color:#FFF; min-width:170px; text-align:center; padding:9px 14px; font-size:12.5px;">40% &middot; 19,200 EGP</span><div style="font-family:var(--font-head); font-size:17.5px; font-weight:700;">Clinic Marketing, Demos &amp; GTM</div></div>
-              <div class="ask-row"><span class="pill" style="background:var(--red); color:#FFF; min-width:170px; text-align:center; padding:9px 14px; font-size:12.5px;">10% &middot; 4,800 EGP</span><div style="font-family:var(--font-head); font-size:17.5px; font-weight:700;">Mobile Sync Hardening &amp; QA</div></div>
+              <div class="ask-row"><span class="pill" style="background:var(--navy); color:#FFF; min-width:170px; text-align:center; padding:9px 14px; font-size:12.5px;">50% &middot; 24,000 EGP</span><div style="font-family:var(--font-head); font-size:17.5px; font-weight:700;">LAN Hardware &amp; Hospital Validation</div></div>
+              <div class="ask-row"><span class="pill" style="background:var(--teal); color:#FFF; min-width:170px; text-align:center; padding:9px 14px; font-size:12.5px;">30% &middot; 14,400 EGP</span><div style="font-family:var(--font-head); font-size:17.5px; font-weight:700;">Clinic Marketing, Demos &amp; GTM</div></div>
+              <div class="ask-row"><span class="pill" style="background:var(--red); color:#FFF; min-width:170px; text-align:center; padding:9px 14px; font-size:12.5px;">20% &middot; 9,600 EGP</span><div style="font-family:var(--font-head); font-size:17.5px; font-weight:700;">Mobile Sync Hardening &amp; QA</div></div>
               <div class="dark-block" style="margin-top:22px; padding:20px 24px;">
                 <div style="font-family:var(--font-head); font-weight:700; color:var(--teal-mint); font-size:15px;">YEAR-1 GOAL: Anchor Hospital Impact &rarr; 6 Paying Clinics</div>
                 <div style="font-size:13.5px; color:#CBD5E1; margin-top:6px;">Non-Cash Doors: Mentorship &middot; Legal Incorporation &middot; GAHAR / EDA Guidance</div>
@@ -531,14 +541,14 @@ const GSLIDES_V8_URL = "https://docs.google.com/presentation/d/1PK0-T5uc-N1fzKIB
             </div>
             <div class="qr-grid reveal">
               <div class="qr-card"><span class="pill pill-teal">Try Mobile App</span><img src="/pitch/qr_mobile_app.png" alt="QR Code to try NephroGuard Mobile Prototype" /><div><div style="font-family:var(--font-head); font-weight:700; font-size:14px;">Scan for Mobile Prototype</div><div style="font-size:12px; color:var(--muted); margin-top:3px;">nephroguard-aicdss.vercel.app</div></div></div>
-              <div class="qr-card"><span class="pill pill-teal">Contact Us</span><img src="/pitch/qr_contact.png" alt="QR Code for Team Contact & Partner Links" /><div><div style="font-family:var(--font-head); font-weight:700; font-size:14px;">Team &amp; Partner Links</div><div style="font-size:12px; color:var(--muted); margin-top:3px;">Linktree / Partner Hub</div></div></div>
+              <div class="qr-card"><span class="pill pill-teal">Contact Us</span><a href="/contact/" aria-label="Open the NephroGuard team contact page" style="line-height:0;"><img src="/pitch/qr_contact.png" alt="QR Code for the NephroGuard team contact page" /></a><div><div style="font-family:var(--font-head); font-weight:700; font-size:14px;">Meet the Team</div><div style="font-size:12px; color:var(--muted); margin-top:3px;">Phone &amp; LinkedIn contacts</div></div></div>
             </div>
           </div>
           <div class="partner-bar">
             <img src="/pitch/partners_white.png" alt="ITIDA, TIEC, Creativa, The Venture X" />
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <a class="hud-link" href={GSLIDES_V8_URL} target="_blank" rel="noopener noreferrer" style="border:1px solid rgba(255,255,255,0.24);">Open v8 Google Slides &#8599;</a>
-              <a class="hud-cta" href="/pitch/NephroGuard_Pitch_Deck_v8_Creativa.pdf" download>Download Full v8 Deck (PDF) &#8595;</a>
+              <a class="hud-link" href={GSLIDES_V8_URL} target="_blank" rel="noopener noreferrer" style="border:1px solid rgba(255,255,255,0.24);">Open Earlier v8 Slides &#8599;</a>
+              <a class="hud-cta" href="/pitch/NephroGuard_Pitch_Deck_v8_Creativa.pdf" download>Download Earlier v8 Deck (PDF) &#8595;</a>
             </div>
           </div>
         </div>
@@ -556,7 +566,7 @@ const GSLIDES_V8_URL = "https://docs.google.com/presentation/d/1PK0-T5uc-N1fzKIB
               <img src="/pitch/v8_validation_chart.png" alt="Clinical & Engineering Verification Snapshot" style="width:100%; border-radius:8px;" />
               <div style="font-size:15px; color:var(--muted); line-height:1.65;">
                 <p><strong>Open-Source Research:</strong> MIT MIMIC-IV, KDIGO, DDInter, Firely FHIR R4 &amp; 12,404 Mendeley sessions.</p>
-                <p style="margin-top:12px;"><strong>Hospital Field Validation:</strong> Surveys &amp; demo validation approval at El-Mowasah University Hospital &amp; Students' Pediatric Hospital.</p>
+                <p style="margin-top:12px;"><strong>Hospital Field Validation:</strong> Surveys and demo approval at El-Mowasah University Hospital &amp; Students' Pediatric Hospital.</p>
                 <p style="margin-top:12px;"><strong>Commercial Discovery:</strong> Interviewed Saudi German Hospital; next step: 3&ndash;4 Alexandria/Cairo private clinic contracts toward Year-1 target (6 clinics).</p>
               </div>
             </div>
@@ -583,7 +593,7 @@ const GSLIDES_V8_URL = "https://docs.google.com/presentation/d/1PK0-T5uc-N1fzKIB
           <details class="appendix-drawer">
             <summary>Hidden H3 &mdash; SWOT Matrix, Cloud Cost Assumptions &amp; Downside (-50%) Sensitivity</summary>
             <div class="appendix-body grid-2" style="align-items:stretch; gap:24px;">
-              <div style="border-top:4px solid var(--teal); padding-top:12px;"><strong>STRENGTHS:</strong> Ultra-low offline burn (0 cloud Yr 1); verified open-source AI &amp; FHIR R4; contracted hospital validation &amp; 2 PT contract HR.</div>
+              <div style="border-top:4px solid var(--teal); padding-top:12px;"><strong>STRENGTHS:</strong> Ultra-low offline burn (0 cloud Yr 1); verified open-source AI &amp; FHIR R4; demo approval at two hospitals &amp; 2 PT contract HR.</div>
               <div style="border-top:4px solid var(--amber); padding-top:12px;"><strong>WEAKNESSES:</strong> Trust hurdle at first 1&ndash;2 anchor hospitals; Machine RS-232 &amp; Cloud CDSS still [FP]; Nurse :5050 LAN wiring in 8&ndash;10 wk MVP.</div>
               <div style="border-top:4px solid var(--admiral); padding-top:12px;"><strong>OPPORTUNITIES:</strong> 380 private/NGO + 397 MoHP public units; value-based ARPU step-up (120&rarr;180 EGP); Free 3-mo maint &amp; 0-CapEx SaaS wedge.</div>
               <div style="border-top:4px solid var(--red); padding-top:12px;"><strong>THREATS &amp; DOWNSIDE (-50%):</strong> Clinic inertia to free paper &middot; 13.9% CPI; SaaS PDPC Law 151/2020 &amp; EDA CapEx; -50% Downside (3&rarr;10&rarr;22): BE Mo 16, +980K Yr 3.</div>

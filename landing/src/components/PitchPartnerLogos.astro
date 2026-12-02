@@ -1,0 +1,32 @@
+---
+interface Props {
+  variant: "color" | "white";
+}
+
+const { variant } = Astro.props;
+const src = variant === "white" ? "/pitch/partners-grouped-white.png" : "/pitch/partners-grouped-color.png";
+---
+
+<img class="chapter-partner-logos" src={src} alt="ITIDA, TIEC, Creativa Alexandria, and The Venture X logos" />
+
+<style>
+  .chapter-partner-logos {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    width: min(520px, calc(100% - 36px));
+    max-height: 72px;
+    height: auto;
+    object-fit: contain;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  @media (max-width: 600px) {
+    .chapter-partner-logos {
+      bottom: 12px;
+      width: min(400px, calc(100% - 36px));
+      max-height: 56px;
+    }
+  }
+</style>
